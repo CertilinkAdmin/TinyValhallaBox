@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprite Extraction Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .sprite-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Sprite Extraction Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Single Sprite Extraction</h2>
+        <p>Test extracting a single sprite from an Ordinal inscription</p>
+        <input type="text" id="singleInscriptionId" class="test-input" 
+               placeholder="Enter inscription ID" 
+               value="35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i402">
+        <button onclick="testSingleSprite()" class="test-button">Extract Single Sprite</button>
+        <div id="singleResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Collection Sprite Extraction</h2>
+        <p>Test extracting multiple sprites from a collection</p>
+        <textarea id="collectionInscriptionIds" class="test-input" rows="4" 
+                  placeholder="Enter inscription IDs (one per line)">35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i402
+35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i403</textarea>
+        <button onclick="testCollectionSprites()" class="test-button">Extract Collection</button>
+        <div id="collectionResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Sprite Viewer API</h2>
+        <p>Test the SpriteViewer class directly</p>
+        <button onclick="testSpriteViewer()" class="test-button">Test SpriteViewer</button>
+        <div id="viewerResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Asset API Integration</h2>
+        <p>Test the Asset API with sprite extraction</p>
+        <button onclick="testAssetAPI()" class="test-button">Test Asset API</button>
+        <div id="apiResult" class="test-result"></div>
+    </div>
+
+    <script src="web_integration/sprite_viewer.js"></script>
+    <script src="web_integration/asset_api.js"></script>
+    
+    <script>
+        let spriteViewer;
+        let assetAPI;
+
+        // Initialize components
+        document.addEventListener('DOMContentLoaded', () => {
+            spriteViewer = new SpriteViewer();
+            assetAPI = new OrdinalsAssetAPI();
+            console.log('✅ Test components initialized');
+        });
+
+        async function testSingleSprite() {
+            const resultDiv = document.getElementById('singleResult');
+            const inscriptionId = document.getElementById('singleInscriptionId').value.trim();
+            
+            if (!inscriptionId) {
+                resultDiv.innerHTML = '<div class="error">❌ Please enter an inscription ID</div>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<div class="info">⏳ Extracting sprite...</div>';
+
+            try {
+                const spriteData = await spriteViewer.extractSpriteFromInscription(inscriptionId);
+                
+                let resultHtml = `
+                    <div class="success">
+                        ✅ Successfully extracted sprite!<br>
+                        <strong>ID:</strong> ${spriteData.id}<br>
+                        <strong>Type:</strong> ${spriteData.type}<br>
+                        <strong>Dimensions:</strong> ${spriteData.width}x${spriteData.height}<br>
+                        <strong>Format:</strong> ${spriteData.format}<br>
+                        <strong>Extracted:</strong> ${new Date(spriteData.extractedAt).toLocaleString()}
+                    </div>
+                `;
+
+                if (spriteData.spriteImage) {
+                    resultHtml += `<img src="data:image/png;base64,${spriteData.spriteImage}" alt="Sprite" class="sprite-preview">`;
+                }
+
+                resultDiv.innerHTML = resultHtml;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testCollectionSprites() {
+            const resultDiv = document.getElementById('collectionResult');
+            const inscriptionIdsText = document.getElementById('collectionInscriptionIds').value.trim();
+            
+            if (!inscriptionIdsText) {
+                resultDiv.innerHTML = '<div class="error">❌ Please enter inscription IDs</div>';
+                return;
+            }
+
+            const inscriptionIds = inscriptionIdsText.split('\n').map(id => id.trim()).filter(id => id);
+            
+            if (inscriptionIds.length === 0) {
+                resultDiv.innerHTML = '<div class="error">❌ No valid inscription IDs found</div>';
+                return;
+            }
+
+            resultDiv.innerHTML = `<div class="info">⏳ Extracting ${inscriptionIds.length} sprites...</div>`;
+
+            try {
+                const sprites = await spriteViewer.extractSpritesFromCollection(inscriptionIds);
+                
+                let resultHtml = `
+                    <div class="success">
+                        ✅ Successfully extracted ${sprites.length} sprites!<br>
+                        <strong>Collection ID:</strong> ${spriteViewer.currentCollection}
+                    </div>
+                `;
+
+                sprites.forEach((sprite, index) => {
+                    resultHtml += `
+                        <div class="info">
+                            <strong>Sprite ${index + 1}:</strong> ${sprite.id}<br>
+                            <strong>Dimensions:</strong> ${sprite.width}x${sprite.height}
+                        </div>
+                    `;
+                    
+                    if (sprite.spriteImage) {
+                        resultHtml += `<img src="data:image/png;base64,${sprite.spriteImage}" alt="Sprite ${index + 1}" class="sprite-preview">`;
+                    }
+                });
+
+                resultDiv.innerHTML = resultHtml;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testSpriteViewer() {
+            const resultDiv = document.getElementById('viewerResult');
+            
+            resultDiv.innerHTML = '<div class="info">⏳ Testing SpriteViewer functionality...</div>';
+
+            try {
+                // Test basic functionality
+                const testInscriptionId = '35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i402';
+                
+                // Test iframe creation
+                const iframe = spriteViewer.createHiddenIframe(testInscriptionId);
+                const iframeCreated = iframe && iframe.src.includes(testInscriptionId);
+                
+                // Test OOAPI bridge loading
+                const bridgeLoaded = typeof window.ooAPI !== 'undefined';
+                
+                let resultHtml = `
+                    <div class="success">
+                        ✅ SpriteViewer tests completed!<br>
+                        <strong>Iframe Creation:</strong> ${iframeCreated ? '✅' : '❌'}<br>
+                        <strong>OOAPI Bridge:</strong> ${bridgeLoaded ? '✅' : '❌'}<br>
+                        <strong>Extracted Sprites:</strong> ${spriteViewer.extractedSprites.size}<br>
+                        <strong>Current Collection:</strong> ${spriteViewer.currentCollection || 'None'}
+                    </div>
+                `;
+
+                resultDiv.innerHTML = resultHtml;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testAssetAPI() {
+            const resultDiv = document.getElementById('apiResult');
+            
+            resultDiv.innerHTML = '<div class="info">⏳ Testing Asset API integration...</div>';
+
+            try {
+                // Test API initialization
+                const apiInitialized = assetAPI && assetAPI.spriteViewer;
+                const networkSet = assetAPI.currentNetwork;
+                const l402Enabled = assetAPI.l402Enabled;
+                
+                // Test sprite extraction through API
+                const testInscriptionId = '35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i402';
+                
+                let resultHtml = `
+                    <div class="success">
+                        ✅ Asset API tests completed!<br>
+                        <strong>API Initialized:</strong> ${apiInitialized ? '✅' : '❌'}<br>
+                        <strong>Network:</strong> ${networkSet}<br>
+                        <strong>L402 Enabled:</strong> ${l402Enabled ? '✅' : '❌'}<br>
+                        <strong>SpriteViewer Available:</strong> ${assetAPI.spriteViewer ? '✅' : '❌'}
+                    </div>
+                `;
+
+                // Test sprite extraction (this might fail in test environment)
+                try {
+                    const skinData = await assetAPI.extractSpriteFromInscription(testInscriptionId);
+                    resultHtml += `<div class="info">✅ Sprite extraction test: ${skinData.name}</div>`;
+                } catch (error) {
+                    resultHtml += `<div class="error">❌ Sprite extraction test failed: ${error.message}</div>`;
+                }
+
+                resultDiv.innerHTML = resultHtml;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // Add some utility functions for testing
+        window.testSpriteExtraction = {
+            testSingleSprite,
+            testCollectionSprites,
+            testSpriteViewer,
+            testAssetAPI
+        };
+
+        console.log('🧪 Sprite extraction test page loaded');
+    </script>
+</body>
+</html> 

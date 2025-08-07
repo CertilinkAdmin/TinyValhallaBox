@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ordinal Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      width: 100%;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .hidden-iframe {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="input-group">
+      <input
+        type="text"
+        id="inscriptionId"
+        placeholder="Enter inscription ID"
+        value="35faa2dc741d50e9ddf140b39daec19bf5f179802a366940a714b04f70049599i402"
+      />
+      <button onclick="loadInscription()">Load</button>
+    </div>
+    <div id="viewerContainer"></div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    function loadInscription() {
+      const id = document.getElementById('inscriptionId').value.trim();
+      exampleFetchSprite(id);
+    }
+
+    async function exampleFetchSprite(inscriptionId) {
+      const container = document.getElementById('viewerContainer');
+      container.innerHTML = '';  // clear old iframe + canvas
+
+      // 1) hidden iframe with accelerometer permission to silence the console warning
+      const iframeEl = document.createElement('iframe');
+      iframeEl.id    = 'ordinalViewer';
+      iframeEl.src   = `https://ordinals.com/content/${inscriptionId}`;
+      iframeEl.className = 'hidden-iframe';
+      iframeEl.allow     = 'accelerometer; gyroscope; fullscreen';
+      container.appendChild(iframeEl);
+
+      // 2) load the OOAPI bridge module
+      const ooapiId = '3bbeb3898b9c0223d03e6f4fc0227c4308d7eda20a81fb899f2e5d4caf44d358i0';
+      const script  = document.createElement('script');
+      script.type   = 'module';
+      script.src    = `https://ordinals.com/content/${ooapiId}`;
+      document.head.appendChild(script);
+
+      // 3) wait for both iframe _and_ bridge script to finish loading
+      await Promise.all([
+        new Promise(res => iframeEl.onload = res),
+        new Promise(res => script.onload = res)
+      ]);
+
+      // 4) create bridge client
+      const api    = window.ooAPI;
+      if (!api) {
+        console.error('OOAPI failed to load');
+        return;
+      }
+      const client = new api.OOAPIBridgeClient(iframeEl);
+
+      // 5) poll getAssets() until the handshake is ready
+      let assets;
+      for (let i = 0; i < 10; i++) {
+        try {
+          assets = await client.getAssets();
+          break;
+        } catch (err) {
+          console.warn('getAssets() not ready, retrying…', err);
+          await new Promise(r => setTimeout(r, 200));
+        }
+      }
+      if (!assets) {
+        console.error('Failed to fetch assets after retries');
+        return;
+      }
+
+      const sprite = assets.find(a => a.type === api.OrdinalType.SPRITE);
+      if (!sprite) {
+        console.error('No SPRITE asset found');
+        return;
+      }
+
+      // 6) likewise, poll exportAsset()
+      let spriteB64;
+      for (let i = 0; i < 10; i++) {
+        try {
+          spriteB64 = await client.exportAsset(sprite.id);
+          break;
+        } catch (err) {
+          console.warn('exportAsset() not ready, retrying…', err);
+          await new Promise(r => setTimeout(r, 200));
+        }
+      }
+      if (!spriteB64) {
+        console.error('Failed to export asset after retries');
+        return;
+      }
+
+      // 7) finally hand off to game
+      new Game({
+        spriteData:   sprite.data,
+        spriteImage:  spriteB64
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadInscription);
+  </script>
+</body>
+</html>

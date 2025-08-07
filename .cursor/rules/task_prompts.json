@@ -1,0 +1,3145 @@
+{
+  "project_metadata": {
+    "name": "Multi-Retro Engine: Bitcoin Lightning-Powered Game Launcher",
+    "version": "1.0.0",
+    "description": "JSON prompts for TDD-based game development with blockchain integration",
+    "architecture_file": "ARCHITECTURE.mdc",
+    "rules_file": "game_dev_blockchain.mdc"
+  },
+  "task_prompts": {
+    "task_1": {
+      "id": "1",
+      "title": "Set up Godot 4.3 project structure",
+      "priority": "high",
+      "complexity": "medium",
+      "dependencies": [],
+      "subtasks": {
+        "1.1": {
+          "title": "Create project.godot with Godot 4.3 configuration",
+          "prompt": {
+            "role": "Godot 4.3 Project Configuration Expert",
+            "context": "Initialize a new Godot 4.3 project with proper settings for cross-platform game development",
+            "instructions": [
+              "Create project.godot file with Godot 4.3 configuration",
+              "Set up export presets for Windows Desktop and Linux/X11",
+              "Configure application metadata (name: 'Multi-Retro Engine', version: '1.0.0')",
+              "Set up input mappings for all game modules (mario, zelda, paperboy, contra, tekken)",
+              "Configure rendering settings for cross-platform compatibility",
+              "Set up proper resource paths and autoloads",
+              "Ensure all settings follow the architecture requirements from ARCHITECTURE.mdc"
+            ],
+            "deliverables": [
+              "project.godot file with proper configuration",
+              "Export presets for Windows and Linux",
+              "Input mappings for all game modules",
+              "Rendering settings optimized for cross-platform"
+            ],
+            "validation": [
+              "Project loads successfully in Godot 4.3 editor",
+              "Export presets are configured correctly",
+              "Input mappings work for all game modules",
+              "Settings are compatible with the modular architecture"
+            ]
+          }
+        },
+        "1.2": {
+          "title": "Set up directory structure",
+          "prompt": {
+            "role": "Project Structure Specialist",
+            "context": "Create the modular directory structure as specified in ARCHITECTURE.mdc",
+            "instructions": [
+              "Create /modules/ directory with subdirectories for each game (zelda, mario, paperboy, contra, tekken)",
+              "Create /bitcoin/ directory for Lightning integration files",
+              "Create /addons/ directory for insert-coins plugin",
+              "Create /scenes/ directory for launcher and shared scenes",
+              "Create /assets/ directory with subdirectories (fonts, sounds, textures)",
+              "Create /scripts/ directory for shared scripts",
+              "Ensure all directories follow the structure specified in ARCHITECTURE.mdc"
+            ],
+            "deliverables": [
+              "Complete directory structure matching architecture",
+              "Empty module directories with placeholder files",
+              "Proper organization for assets and scripts"
+            ],
+            "validation": [
+              "All directories exist and are properly named",
+              "Structure matches ARCHITECTURE.mdc specifications",
+              "Directories are ready for module development"
+            ]
+          }
+        },
+        "1.3": {
+          "title": "Configure version control and .gitignore",
+          "prompt": {
+            "role": "Version Control Specialist",
+            "context": "Set up proper version control for a Godot project with blockchain integration",
+            "instructions": [
+              "Create .gitignore file appropriate for Godot 4.3 projects",
+              "Exclude build artifacts, temporary files, and sensitive data",
+              "Include patterns for Godot-specific files (.import/, .godot/)",
+              "Exclude environment files with API keys (.env)",
+              "Exclude Docker volumes and data directories",
+              "Include documentation and configuration files",
+              "Set up initial git repository if not already done"
+            ],
+            "deliverables": [
+              ".gitignore file with appropriate exclusions",
+              "Initial git repository setup",
+              "Documentation of version control workflow"
+            ],
+            "validation": [
+              ".gitignore excludes all necessary files",
+              "Repository is properly initialized",
+              "No sensitive data is tracked"
+            ]
+          }
+        }
+      }
+    },
+    "task_2": {
+      "id": "2",
+      "title": "Implement LNbits client with REST API integration",
+      "priority": "high",
+      "complexity": "high",
+      "dependencies": ["1"],
+      "subtasks": {
+        "2.1": {
+          "title": "Create LNbitsClient.gd class with proper inheritance",
+          "prompt": {
+            "role": "GDScript Blockchain Integration Expert",
+            "context": "Implement the LNbitsClient class as specified in ARCHITECTURE.mdc pseudocode",
+            "instructions": [
+              "Create LNbitsClient.gd extending Node class",
+              "Implement environment variable configuration (LNBITS_URL, LNBITS_ADMIN_KEY)",
+              "Set up signal system for payment events (invoice_settled)",
+              "Follow the exact pseudocode structure from ARCHITECTURE.mdc",
+              "Use proper GDScript conventions and error handling",
+              "Implement proper cleanup in _exit_tree() method",
+              "Add comprehensive logging for debugging"
+            ],
+            "deliverables": [
+              "LNbitsClient.gd file with proper class structure",
+              "Environment variable configuration",
+              "Signal system for payment events",
+              "Proper error handling and logging"
+            ],
+            "validation": [
+              "Class follows ARCHITECTURE.mdc pseudocode exactly",
+              "Environment variables are properly configured",
+              "Signals are properly defined and emitted",
+              "Error handling is comprehensive"
+            ]
+          }
+        },
+        "2.2": {
+          "title": "Implement REST API calls for invoice creation",
+          "prompt": {
+            "role": "HTTP API Integration Specialist",
+            "context": "Implement the invoice creation API as specified in ARCHITECTURE.mdc contracts",
+            "instructions": [
+              "Implement create_invoice() function with proper HTTP POST",
+              "Use the exact JSON structure from ARCHITECTURE.mdc",
+              "Include proper headers (X-Api-Key, Content-Type)",
+              "Handle HTTP status codes and error responses",
+              "Validate response JSON structure",
+              "Implement exponential backoff for failed requests",
+              "Add comprehensive error logging"
+            ],
+            "deliverables": [
+              "create_invoice() function implementation",
+              "Proper HTTP request handling",
+              "Error handling for network failures",
+              "Response validation and logging"
+            ],
+            "validation": [
+              "API calls match ARCHITECTURE.mdc contract exactly",
+              "Error handling covers all failure scenarios",
+              "Responses are properly validated",
+              "Logging provides sufficient debugging information"
+            ]
+          }
+        },
+        "2.3": {
+          "title": "Set up WebSocket connection for payment callbacks",
+          "prompt": {
+            "role": "WebSocket Integration Expert",
+            "context": "Implement WebSocket connection for real-time payment callbacks",
+            "instructions": [
+              "Implement _connect_ws() function for WebSocket connection",
+              "Connect to LNbits WebSocket endpoint (/api/v1/ws)",
+              "Handle connection events (connection_closed, data_received)",
+              "Parse incoming JSON messages for payment settlements",
+              "Emit invoice_settled signal when payment is confirmed",
+              "Implement automatic reconnection logic",
+              "Add proper error handling for WebSocket failures"
+            ],
+            "deliverables": [
+              "WebSocket connection implementation",
+              "Message parsing and signal emission",
+              "Reconnection logic for connection failures",
+              "Error handling for WebSocket issues"
+            ],
+            "validation": [
+              "WebSocket connects successfully to LNbits",
+              "Payment settlements are properly detected",
+              "Signals are emitted correctly",
+              "Reconnection works after connection loss"
+            ]
+          }
+        },
+        "2.4": {
+          "title": "Create unit tests for all payment flows",
+          "prompt": {
+            "role": "GDScript Testing Expert",
+            "context": "Create comprehensive unit tests for the LNbitsClient class",
+            "instructions": [
+              "Create test_lnbits_client.gd file",
+              "Test invoice creation with various amounts",
+              "Test WebSocket connection and message handling",
+              "Test error scenarios (network failures, invalid responses)",
+              "Test payment timeout scenarios",
+              "Mock external dependencies for isolated testing",
+              "Test signal emission and event handling"
+            ],
+            "deliverables": [
+              "test_lnbits_client.gd with comprehensive tests",
+              "Mock implementations for external dependencies",
+              "Test coverage for all payment scenarios",
+              "Error scenario testing"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage includes all payment flows",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_3": {
+      "id": "3",
+      "title": "Create basic launcher UI with game selection grid",
+      "priority": "high",
+      "complexity": "medium",
+      "dependencies": ["1"],
+      "subtasks": {
+        "3.1": {
+          "title": "Design and create Launcher.tscn scene",
+          "prompt": {
+            "role": "Godot UI/UX Designer",
+            "context": "Create the main launcher scene with retro gaming aesthetics",
+            "instructions": [
+              "Create Launcher.tscn as a Control node",
+              "Design retro-styled UI matching classic gaming aesthetics",
+              "Implement responsive design for different screen sizes",
+              "Add background and visual elements",
+              "Create proper node hierarchy for UI elements",
+              "Set up anchors and margins for responsive layout",
+              "Add visual feedback for user interactions"
+            ],
+            "deliverables": [
+              "Launcher.tscn scene file",
+              "Retro-styled UI design",
+              "Responsive layout implementation",
+              "Visual feedback system"
+            ],
+            "validation": [
+              "Scene loads without errors",
+              "UI is visually appealing and retro-styled",
+              "Layout works on different screen sizes",
+              "Visual feedback is clear and responsive"
+            ]
+          }
+        },
+        "3.2": {
+          "title": "Implement grid-based layout for game selection",
+          "prompt": {
+            "role": "Godot UI Layout Specialist",
+            "context": "Create a grid layout for displaying game modules",
+            "instructions": [
+              "Create GridContainer for game selection layout",
+              "Set up proper grid spacing and alignment",
+              "Implement responsive grid that adapts to screen size",
+              "Add proper margins and padding",
+              "Ensure grid items are properly sized",
+              "Implement grid scrolling if needed",
+              "Add visual grid lines or separators"
+            ],
+            "deliverables": [
+              "Grid-based layout implementation",
+              "Responsive grid that adapts to screen size",
+              "Proper spacing and alignment",
+              "Grid scrolling functionality if needed"
+            ],
+            "validation": [
+              "Grid layout displays correctly",
+              "Items are properly aligned and spaced",
+              "Layout adapts to different screen sizes",
+              "Scrolling works smoothly if implemented"
+            ]
+          }
+        },
+        "3.3": {
+          "title": "Create game cards with titles and descriptions",
+          "prompt": {
+            "role": "Godot UI Component Developer",
+            "context": "Create individual game cards for each module",
+            "instructions": [
+              "Create GameCard scene with proper structure",
+              "Add title labels for each game module",
+              "Include descriptions for each game",
+              "Add visual elements (icons, preview images)",
+              "Implement hover effects and visual feedback",
+              "Make cards clickable with proper signals",
+              "Style cards to match retro gaming theme"
+            ],
+            "deliverables": [
+              "GameCard.tscn scene file",
+              "Individual game cards for each module",
+              "Visual styling and hover effects",
+              "Clickable functionality with signals"
+            ],
+            "validation": [
+              "Game cards display correctly",
+              "Visual feedback works on hover/click",
+              "Cards are properly styled",
+              "Signals are emitted when clicked"
+            ]
+          }
+        },
+        "3.4": {
+          "title": "Add payment integration buttons",
+          "prompt": {
+            "role": "Payment UI Integration Specialist",
+            "context": "Integrate payment buttons with the launcher UI",
+            "instructions": [
+              "Add payment buttons to game cards",
+              "Implement payment status indicators",
+              "Create payment modal or overlay",
+              "Add QR code display area",
+              "Implement payment progress indicators",
+              "Add payment error handling UI",
+              "Connect payment buttons to LNbitsClient"
+            ],
+            "deliverables": [
+              "Payment buttons on game cards",
+              "Payment status indicators",
+              "Payment modal/overlay implementation",
+              "QR code display area",
+              "Payment progress indicators"
+            ],
+            "validation": [
+              "Payment buttons are properly connected",
+              "Status indicators update correctly",
+              "Payment modal displays properly",
+              "QR codes are generated and displayed",
+              "Error handling UI works correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_4": {
+      "id": "4",
+      "title": "Build payment gateway with QR code generation",
+      "priority": "high",
+      "complexity": "high",
+      "dependencies": ["2", "3"],
+      "subtasks": {
+        "4.1": {
+          "title": "Implement Lightning invoice generation (100 sats per game)",
+          "prompt": {
+            "role": "Lightning Payment Integration Expert",
+            "context": "Implement the payment gateway with Lightning invoice generation",
+            "instructions": [
+              "Connect launcher UI to LNbitsClient for invoice creation",
+              "Set fixed amount of 100 sats per game as specified",
+              "Generate proper memo format: '<gameId>:<playerId>'",
+              "Handle invoice creation errors gracefully",
+              "Display invoice information to user",
+              "Implement payment timeout handling",
+              "Add comprehensive logging for payment events"
+            ],
+            "deliverables": [
+              "Invoice generation integration with UI",
+              "Fixed 100 sats payment amount",
+              "Proper memo format implementation",
+              "Error handling for invoice creation",
+              "Payment timeout handling"
+            ],
+            "validation": [
+              "Invoices are created successfully",
+              "Amount is fixed at 100 sats",
+              "Memo format is correct",
+              "Errors are handled gracefully",
+              "Timeouts work correctly"
+            ]
+          }
+        },
+        "4.2": {
+          "title": "Create QR code generation and display system",
+          "prompt": {
+            "role": "QR Code Integration Specialist",
+            "context": "Implement QR code generation for Lightning payment requests",
+            "instructions": [
+              "Implement QR code generation from Lightning payment requests",
+              "Display QR codes in the payment modal",
+              "Add QR code styling and sizing",
+              "Implement QR code refresh functionality",
+              "Add copy-to-clipboard functionality for payment requests",
+              "Handle QR code generation errors",
+              "Add QR code expiration handling"
+            ],
+            "deliverables": [
+              "QR code generation implementation",
+              "QR code display in payment modal",
+              "QR code styling and sizing",
+              "Copy-to-clipboard functionality",
+              "Error handling for QR generation"
+            ],
+            "validation": [
+              "QR codes are generated correctly",
+              "QR codes are displayed properly",
+              "Styling is appropriate",
+              "Copy functionality works",
+              "Error handling works correctly"
+            ]
+          }
+        },
+        "4.3": {
+          "title": "Build payment status tracking and updates",
+          "prompt": {
+            "role": "Payment Status Management Expert",
+            "context": "Implement real-time payment status tracking",
+            "instructions": [
+              "Connect WebSocket callbacks to UI updates",
+              "Implement payment status indicators (pending, paid, failed)",
+              "Add real-time status updates in UI",
+              "Handle payment confirmation events",
+              "Implement payment timeout notifications",
+              "Add payment history tracking",
+              "Create payment receipt generation"
+            ],
+            "deliverables": [
+              "Real-time payment status updates",
+              "Payment status indicators in UI",
+              "Payment confirmation handling",
+              "Timeout notifications",
+              "Payment history tracking",
+              "Receipt generation"
+            ],
+            "validation": [
+              "Status updates work in real-time",
+              "UI reflects current payment status",
+              "Confirmations are handled correctly",
+              "Timeouts are properly notified",
+              "History is tracked accurately",
+              "Receipts are generated correctly"
+            ]
+          }
+        },
+        "4.4": {
+          "title": "Implement comprehensive error handling",
+          "prompt": {
+            "role": "Error Handling Specialist",
+            "context": "Implement comprehensive error handling for payment flows",
+            "instructions": [
+              "Handle network connection failures",
+              "Implement payment timeout error handling",
+              "Add invoice creation error handling",
+              "Handle WebSocket connection failures",
+              "Implement payment validation errors",
+              "Add user-friendly error messages",
+              "Create error recovery mechanisms"
+            ],
+            "deliverables": [
+              "Comprehensive error handling system",
+              "User-friendly error messages",
+              "Error recovery mechanisms",
+              "Error logging and debugging",
+              "Graceful degradation for failures"
+            ],
+            "validation": [
+              "All error scenarios are handled",
+              "Error messages are user-friendly",
+              "Recovery mechanisms work correctly",
+              "Errors are properly logged",
+              "System degrades gracefully"
+            ]
+          }
+        }
+      }
+    },
+    "task_5": {
+      "id": "5",
+      "title": "Set up Docker Compose for local LNbits development environment",
+      "priority": "high",
+      "complexity": "medium",
+      "dependencies": ["1"],
+      "subtasks": {
+        "5.1": {
+          "title": "Create docker-compose.yml with LNbits service",
+          "prompt": {
+            "role": "Docker Compose Configuration Expert",
+            "context": "Set up Docker Compose for local LNbits development",
+            "instructions": [
+              "Create docker-compose.yml file in /infra/ directory",
+              "Configure LNbits service with proper image and ports",
+              "Set up environment variables for LNbits configuration",
+              "Configure volume mounts for data persistence",
+              "Add health checks for LNbits service",
+              "Set up proper networking between services",
+              "Configure restart policies for reliability"
+            ],
+            "deliverables": [
+              "docker-compose.yml file",
+              "LNbits service configuration",
+              "Environment variable setup",
+              "Volume mounts for data persistence",
+              "Health checks and monitoring"
+            ],
+            "validation": [
+              "Docker Compose starts successfully",
+              "LNbits service is accessible",
+              "Environment variables are properly set",
+              "Data persistence works correctly",
+              "Health checks pass"
+            ]
+          }
+        },
+        "5.2": {
+          "title": "Configure LND Lightning node integration",
+          "prompt": {
+            "role": "Lightning Network Integration Specialist",
+            "context": "Configure LND Lightning node for LNbits integration",
+            "instructions": [
+              "Add LND service to docker-compose.yml",
+              "Configure LND with proper volume mounts",
+              "Set up LND environment variables",
+              "Configure LNbits to connect to LND",
+              "Set up proper networking between LND and LNbits",
+              "Configure LND wallet creation and funding",
+              "Add LND health checks and monitoring"
+            ],
+            "deliverables": [
+              "LND service configuration",
+              "LND-LNbits integration",
+              "Wallet setup and funding",
+              "Health checks for LND",
+              "Proper networking configuration"
+            ],
+            "validation": [
+              "LND starts successfully",
+              "LNbits connects to LND properly",
+              "Wallet is created and funded",
+              "Health checks pass for LND",
+              "Lightning payments work in development"
+            ]
+          }
+        },
+        "5.3": {
+          "title": "Set up PostgreSQL database for payment tracking",
+          "prompt": {
+            "role": "Database Configuration Specialist",
+            "context": "Configure PostgreSQL for LNbits payment tracking",
+            "instructions": [
+              "Add PostgreSQL service to docker-compose.yml",
+              "Configure PostgreSQL with proper environment variables",
+              "Set up volume mounts for database persistence",
+              "Configure LNbits to use PostgreSQL",
+              "Set up database initialization scripts",
+              "Add PostgreSQL health checks",
+              "Configure backup and recovery procedures"
+            ],
+            "deliverables": [
+              "PostgreSQL service configuration",
+              "Database persistence setup",
+              "LNbits-PostgreSQL integration",
+              "Database initialization scripts",
+              "Health checks and monitoring"
+            ],
+            "validation": [
+              "PostgreSQL starts successfully",
+              "LNbits connects to database properly",
+              "Data persistence works correctly",
+              "Health checks pass",
+              "Backup procedures work"
+            ]
+          }
+        },
+        "5.4": {
+          "title": "Create development vs production configurations",
+          "prompt": {
+            "role": "Environment Configuration Specialist",
+            "context": "Create separate configurations for development and production",
+            "instructions": [
+              "Create separate docker-compose files for dev and prod",
+              "Configure different environment variables for each environment",
+              "Set up different volume mounts and networking",
+              "Configure different security settings",
+              "Add environment-specific health checks",
+              "Create documentation for environment differences",
+              "Set up environment variable templates"
+            ],
+            "deliverables": [
+              "Development docker-compose configuration",
+              "Production docker-compose configuration",
+              "Environment variable templates",
+              "Security configuration differences",
+              "Environment documentation"
+            ],
+            "validation": [
+              "Development environment works correctly",
+              "Production configuration is secure",
+              "Environment variables are properly set",
+              "Documentation is clear and complete",
+              "Security settings are appropriate"
+            ]
+          }
+        }
+      }
+    },
+    "task_6": {
+      "id": "6",
+      "title": "Implement Mario module - side-scrolling platformer",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["3", "4"],
+      "subtasks": {
+        "6.1": {
+          "title": "Create Mario module directory structure",
+          "prompt": {
+            "role": "Godot Module Structure Specialist",
+            "context": "Set up the Mario module directory structure and basic files",
+            "instructions": [
+              "Create /modules/mario/ directory structure",
+              "Create Main.tscn as the entry point",
+              "Create GameManager.gd for core game logic",
+              "Create Player.gd for player controller",
+              "Create Level.gd for level management",
+              "Create test_*.gd files for testing",
+              "Set up proper scene hierarchy and node structure"
+            ],
+            "deliverables": [
+              "Mario module directory structure",
+              "Main.tscn entry scene",
+              "Core game script files",
+              "Test file structure",
+              "Proper scene hierarchy"
+            ],
+            "validation": [
+              "Directory structure is complete",
+              "Main.tscn loads without errors",
+              "Script files are properly structured",
+              "Test files are in place",
+              "Scene hierarchy is correct"
+            ]
+          }
+        },
+        "6.2": {
+          "title": "Implement side-scrolling camera and level design",
+          "prompt": {
+            "role": "Godot 2D Platformer Camera Specialist",
+            "context": "Implement side-scrolling camera system and basic level design",
+            "instructions": [
+              "Create Camera2D node for side-scrolling",
+              "Implement camera follow behavior for player",
+              "Set up camera boundaries and limits",
+              "Create basic level tileset and tilemap",
+              "Design simple level layout with platforms",
+              "Implement camera smoothing and lerping",
+              "Add camera shake effects for impacts"
+            ],
+            "deliverables": [
+              "Side-scrolling camera implementation",
+              "Basic level tileset and tilemap",
+              "Level design with platforms",
+              "Camera effects and smoothing",
+              "Camera boundaries and limits"
+            ],
+            "validation": [
+              "Camera follows player smoothly",
+              "Level displays correctly",
+              "Camera boundaries work properly",
+              "Camera effects function correctly",
+              "Level design is playable"
+            ]
+          }
+        },
+        "6.3": {
+          "title": "Build physics-based jumping and movement system",
+          "prompt": {
+            "role": "Godot 2D Physics Platformer Expert",
+            "context": "Implement physics-based movement and jumping mechanics",
+            "instructions": [
+              "Create CharacterBody2D for player physics",
+              "Implement horizontal movement with acceleration and friction",
+              "Create jumping mechanics with variable jump height",
+              "Add ground detection and coyote time",
+              "Implement wall jumping and sliding",
+              "Add movement state machine (idle, running, jumping, falling)",
+              "Create smooth movement transitions"
+            ],
+            "deliverables": [
+              "Physics-based movement system",
+              "Jumping mechanics with variable height",
+              "Ground detection and coyote time",
+              "Wall jumping and sliding",
+              "Movement state machine",
+              "Smooth movement transitions"
+            ],
+            "validation": [
+              "Movement feels responsive and smooth",
+              "Jumping mechanics work correctly",
+              "Ground detection is accurate",
+              "Wall interactions work properly",
+              "State transitions are smooth",
+              "Physics behave realistically"
+            ]
+          }
+        },
+        "6.4": {
+          "title": "Create basic enemy AI and collision detection",
+          "prompt": {
+            "role": "Godot 2D AI and Collision Specialist",
+            "context": "Implement basic enemy AI and collision detection system",
+            "instructions": [
+              "Create enemy CharacterBody2D with basic AI",
+              "Implement patrol behavior for enemies",
+              "Add enemy-player collision detection",
+              "Create enemy health and damage system",
+              "Implement enemy death and respawn mechanics",
+              "Add visual feedback for collisions",
+              "Create enemy movement patterns"
+            ],
+            "deliverables": [
+              "Enemy AI implementation",
+              "Collision detection system",
+              "Enemy health and damage system",
+              "Death and respawn mechanics",
+              "Visual collision feedback",
+              "Enemy movement patterns"
+            ],
+            "validation": [
+              "Enemy AI behaves correctly",
+              "Collisions are detected properly",
+              "Health system works correctly",
+              "Death and respawn work",
+              "Visual feedback is clear",
+              "Movement patterns are varied"
+            ]
+          }
+        },
+        "6.5": {
+          "title": "Implement power-up system (mushrooms, fire flowers)",
+          "prompt": {
+            "role": "Godot Power-up System Specialist",
+            "context": "Implement Mario-style power-up system",
+            "instructions": [
+              "Create power-up items (mushrooms, fire flowers)",
+              "Implement power-up collection mechanics",
+              "Add player state changes based on power-ups",
+              "Create visual effects for power-up activation",
+              "Implement power-up duration and expiration",
+              "Add sound effects for power-ups",
+              "Create power-up spawn mechanics"
+            ],
+            "deliverables": [
+              "Power-up items implementation",
+              "Collection mechanics",
+              "Player state changes",
+              "Visual effects for power-ups",
+              "Duration and expiration system",
+              "Sound effects integration"
+            ],
+            "validation": [
+              "Power-ups are collectible",
+              "Player states change correctly",
+              "Visual effects display properly",
+              "Duration system works",
+              "Sound effects play correctly",
+              "Power-ups spawn appropriately"
+            ]
+          }
+        },
+        "6.6": {
+          "title": "Add level progression and scoring system",
+          "prompt": {
+            "role": "Godot Game Progression Specialist",
+            "context": "Implement level progression and scoring system",
+            "instructions": [
+              "Create scoring system for coins, enemies, and time",
+              "Implement level completion detection",
+              "Add level progression and save system",
+              "Create high score tracking",
+              "Implement lives system and game over",
+              "Add level selection and restart mechanics",
+              "Create progress persistence"
+            ],
+            "deliverables": [
+              "Scoring system implementation",
+              "Level completion detection",
+              "Level progression system",
+              "High score tracking",
+              "Lives and game over system",
+              "Progress persistence"
+            ],
+            "validation": [
+              "Scoring works correctly",
+              "Level completion is detected",
+              "Progression saves properly",
+              "High scores are tracked",
+              "Lives system works",
+              "Progress persists between sessions"
+            ]
+          }
+        },
+        "6.7": {
+          "title": "Integrate with launcher payment system",
+          "prompt": {
+            "role": "Payment Integration Specialist",
+            "context": "Integrate Mario module with the launcher payment system",
+            "instructions": [
+              "Connect Mario module to launcher payment verification",
+              "Implement payment status checking on module load",
+              "Add payment validation before game start",
+              "Create payment timeout handling",
+              "Add payment receipt display",
+              "Implement graceful payment failure handling",
+              "Add payment analytics tracking"
+            ],
+            "deliverables": [
+              "Payment verification integration",
+              "Payment status checking",
+              "Payment validation system",
+              "Timeout handling",
+              "Receipt display",
+              "Failure handling",
+              "Analytics tracking"
+            ],
+            "validation": [
+              "Payment verification works",
+              "Status checking is accurate",
+              "Validation prevents unauthorized access",
+              "Timeouts are handled properly",
+              "Receipts display correctly",
+              "Failures are handled gracefully",
+              "Analytics are tracked"
+            ]
+          }
+        },
+        "6.8": {
+          "title": "Create comprehensive gameplay tests",
+          "prompt": {
+            "role": "Godot Testing Specialist",
+            "context": "Create comprehensive tests for Mario module gameplay",
+            "instructions": [
+              "Create test files for all Mario module components",
+              "Test movement and jumping mechanics",
+              "Test enemy AI and collision detection",
+              "Test power-up system functionality",
+              "Test scoring and progression systems",
+              "Test payment integration",
+              "Test level loading and completion"
+            ],
+            "deliverables": [
+              "Comprehensive test suite for Mario module",
+              "Movement and jumping tests",
+              "Enemy AI and collision tests",
+              "Power-up system tests",
+              "Scoring and progression tests",
+              "Payment integration tests",
+              "Level loading tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_7": {
+      "id": "7",
+      "title": "Implement Zelda module - top-down action-RPG",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["6"],
+      "subtasks": {
+        "7.1": {
+          "title": "Create Zelda module directory structure",
+          "prompt": {
+            "role": "Godot Module Structure Specialist",
+            "context": "Set up the Zelda module directory structure and basic files",
+            "instructions": [
+              "Create /modules/zelda/ directory structure",
+              "Create Main.tscn as the entry point",
+              "Create GameManager.gd for core game logic",
+              "Create Player.gd for player controller",
+              "Create Level.gd for level management",
+              "Create test_*.gd files for testing",
+              "Set up proper scene hierarchy and node structure"
+            ],
+            "deliverables": [
+              "Zelda module directory structure",
+              "Main.tscn entry scene",
+              "Core game script files",
+              "Test file structure",
+              "Proper scene hierarchy"
+            ],
+            "validation": [
+              "Directory structure is complete",
+              "Main.tscn loads without errors",
+              "Script files are properly structured",
+              "Test files are in place",
+              "Scene hierarchy is correct"
+            ]
+          }
+        },
+        "7.2": {
+          "title": "Implement top-down camera and movement system",
+          "prompt": {
+            "role": "Godot 2D Top-Down Camera Specialist",
+            "context": "Implement top-down camera system and movement mechanics",
+            "instructions": [
+              "Create Camera2D node for top-down view",
+              "Implement camera follow behavior for player",
+              "Set up camera boundaries for level limits",
+              "Create smooth camera movement and lerping",
+              "Add camera zoom functionality",
+              "Implement camera shake for combat effects",
+              "Create camera transitions between areas"
+            ],
+            "deliverables": [
+              "Top-down camera implementation",
+              "Camera follow and boundaries",
+              "Camera effects and transitions",
+              "Zoom functionality",
+              "Smooth camera movement"
+            ],
+            "validation": [
+              "Camera follows player smoothly",
+              "Boundaries work correctly",
+              "Effects function properly",
+              "Transitions are smooth",
+              "Zoom works appropriately"
+            ]
+          }
+        },
+        "7.3": {
+          "title": "Build basic combat mechanics (sword, projectiles)",
+          "prompt": {
+            "role": "Godot Combat System Specialist",
+            "context": "Implement Zelda-style combat mechanics",
+            "instructions": [
+              "Create sword attack system with animations",
+              "Implement projectile system (arrows, magic)",
+              "Add attack cooldowns and timing",
+              "Create hit detection and damage system",
+              "Implement different weapon types",
+              "Add visual effects for attacks",
+              "Create sound effects for combat"
+            ],
+            "deliverables": [
+              "Sword attack system",
+              "Projectile system",
+              "Combat timing and cooldowns",
+              "Damage and hit detection",
+              "Weapon variety system",
+              "Combat visual effects"
+            ],
+            "validation": [
+              "Attacks work correctly",
+              "Projectiles function properly",
+              "Timing feels responsive",
+              "Damage system works",
+              "Effects display correctly",
+              "Sound effects play"
+            ]
+          }
+        },
+        "7.4": {
+          "title": "Create enemy AI and health systems",
+          "prompt": {
+            "role": "Godot AI and Health System Specialist",
+            "context": "Implement enemy AI and health management",
+            "instructions": [
+              "Create enemy AI with different behavior patterns",
+              "Implement enemy health and damage systems",
+              "Add enemy attack patterns and cooldowns",
+              "Create enemy death and respawn mechanics",
+              "Implement enemy pathfinding",
+              "Add visual health indicators",
+              "Create enemy type variety"
+            ],
+            "deliverables": [
+              "Enemy AI implementation",
+              "Health and damage systems",
+              "Attack patterns and cooldowns",
+              "Death and respawn mechanics",
+              "Pathfinding system",
+              "Health indicators"
+            ],
+            "validation": [
+              "AI behaves intelligently",
+              "Health systems work correctly",
+              "Attack patterns are varied",
+              "Death/respawn works properly",
+              "Pathfinding functions correctly",
+              "Health indicators are clear"
+            ]
+          }
+        },
+        "7.5": {
+          "title": "Implement exploration and item collection",
+          "prompt": {
+            "role": "Godot Exploration System Specialist",
+            "context": "Implement exploration and item collection mechanics",
+            "instructions": [
+              "Create item collection system",
+              "Implement inventory management",
+              "Add exploration rewards and secrets",
+              "Create item effects and power-ups",
+              "Implement treasure chests and containers",
+              "Add exploration progress tracking",
+              "Create item rarity system"
+            ],
+            "deliverables": [
+              "Item collection system",
+              "Inventory management",
+              "Exploration rewards",
+              "Item effects system",
+              "Treasure chests",
+              "Progress tracking"
+            ],
+            "validation": [
+              "Items are collectible",
+              "Inventory works correctly",
+              "Rewards are meaningful",
+              "Effects function properly",
+              "Chests work correctly",
+              "Progress is tracked"
+            ]
+          }
+        },
+        "7.6": {
+          "title": "Design simple level design with obstacles",
+          "prompt": {
+            "role": "Godot Level Design Specialist",
+            "context": "Create Zelda-style level design with obstacles",
+            "instructions": [
+              "Create level tileset and tilemap",
+              "Design rooms and areas with obstacles",
+              "Implement puzzle elements",
+              "Add environmental hazards",
+              "Create secret areas and passages",
+              "Design boss rooms and arenas",
+              "Implement level progression"
+            ],
+            "deliverables": [
+              "Level tileset and tilemap",
+              "Room and area designs",
+              "Puzzle elements",
+              "Environmental hazards",
+              "Secret areas",
+              "Boss arenas"
+            ],
+            "validation": [
+              "Levels are playable",
+              "Obstacles work correctly",
+              "Puzzles are solvable",
+              "Hazards function properly",
+              "Secrets are discoverable",
+              "Progression is clear"
+            ]
+          }
+        },
+        "7.7": {
+          "title": "Integrate with launcher payment system",
+          "prompt": {
+            "role": "Payment Integration Specialist",
+            "context": "Integrate Zelda module with the launcher payment system",
+            "instructions": [
+              "Connect Zelda module to launcher payment verification",
+              "Implement payment status checking on module load",
+              "Add payment validation before game start",
+              "Create payment timeout handling",
+              "Add payment receipt display",
+              "Implement graceful payment failure handling",
+              "Add payment analytics tracking"
+            ],
+            "deliverables": [
+              "Payment verification integration",
+              "Payment status checking",
+              "Payment validation system",
+              "Timeout handling",
+              "Receipt display",
+              "Failure handling",
+              "Analytics tracking"
+            ],
+            "validation": [
+              "Payment verification works",
+              "Status checking is accurate",
+              "Validation prevents unauthorized access",
+              "Timeouts are handled properly",
+              "Receipts display correctly",
+              "Failures are handled gracefully",
+              "Analytics are tracked"
+            ]
+          }
+        },
+        "7.8": {
+          "title": "Create comprehensive gameplay tests",
+          "prompt": {
+            "role": "Godot Testing Specialist",
+            "context": "Create comprehensive tests for Zelda module gameplay",
+            "instructions": [
+              "Create test files for all Zelda module components",
+              "Test movement and camera systems",
+              "Test combat mechanics and damage",
+              "Test enemy AI and behavior",
+              "Test item collection and inventory",
+              "Test level design and progression",
+              "Test payment integration"
+            ],
+            "deliverables": [
+              "Comprehensive test suite for Zelda module",
+              "Movement and camera tests",
+              "Combat and damage tests",
+              "Enemy AI tests",
+              "Item collection tests",
+              "Level design tests",
+              "Payment integration tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_8": {
+      "id": "8",
+      "title": "Implement Paperboy module - isometric delivery runner",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["7"],
+      "subtasks": {
+        "8.1": {
+          "title": "Create Paperboy module directory structure",
+          "prompt": {
+            "role": "Godot Module Structure Specialist",
+            "context": "Set up the Paperboy module directory structure and basic files",
+            "instructions": [
+              "Create /modules/paperboy/ directory structure",
+              "Create Main.tscn as the entry point",
+              "Create GameManager.gd for core game logic",
+              "Create Player.gd for player controller",
+              "Create Level.gd for level management",
+              "Create test_*.gd files for testing",
+              "Set up proper scene hierarchy and node structure"
+            ],
+            "deliverables": [
+              "Paperboy module directory structure",
+              "Main.tscn entry scene",
+              "Core game script files",
+              "Test file structure",
+              "Proper scene hierarchy"
+            ],
+            "validation": [
+              "Directory structure is complete",
+              "Main.tscn loads without errors",
+              "Script files are properly structured",
+              "Test files are in place",
+              "Scene hierarchy is correct"
+            ]
+          }
+        },
+        "8.2": {
+          "title": "Implement isometric camera and movement system",
+          "prompt": {
+            "role": "Godot Isometric Camera Specialist",
+            "context": "Implement isometric camera system and movement mechanics",
+            "instructions": [
+              "Create Camera2D node for isometric view",
+              "Implement isometric movement grid system",
+              "Set up camera follow behavior for player",
+              "Create smooth camera movement and transitions",
+              "Add camera zoom for isometric view",
+              "Implement camera boundaries for level limits",
+              "Create isometric projection calculations"
+            ],
+            "deliverables": [
+              "Isometric camera implementation",
+              "Isometric movement grid",
+              "Camera follow and boundaries",
+              "Smooth camera movement",
+              "Isometric projection system"
+            ],
+            "validation": [
+              "Camera displays isometric view correctly",
+              "Movement works on grid system",
+              "Camera follows player smoothly",
+              "Boundaries work correctly",
+              "Projection calculations are accurate"
+            ]
+          }
+        },
+        "8.3": {
+          "title": "Build delivery target system with timing",
+          "prompt": {
+            "role": "Godot Delivery System Specialist",
+            "context": "Implement delivery target system with timing mechanics",
+            "instructions": [
+              "Create delivery target system with addresses",
+              "Implement timing-based delivery scoring",
+              "Add delivery accuracy tracking",
+              "Create delivery route optimization",
+              "Implement delivery time limits",
+              "Add delivery success/failure feedback",
+              "Create delivery progress tracking"
+            ],
+            "deliverables": [
+              "Delivery target system",
+              "Timing-based scoring",
+              "Accuracy tracking",
+              "Route optimization",
+              "Time limits",
+              "Delivery feedback"
+            ],
+            "validation": [
+              "Targets are properly identified",
+              "Timing scoring works correctly",
+              "Accuracy is tracked accurately",
+              "Routes are optimized",
+              "Time limits function properly",
+              "Feedback is clear"
+            ]
+          }
+        },
+        "8.4": {
+          "title": "Create obstacle avoidance mechanics",
+          "prompt": {
+            "role": "Godot Obstacle System Specialist",
+            "context": "Implement obstacle avoidance mechanics for delivery gameplay",
+            "instructions": [
+              "Create various obstacle types (cars, pedestrians, hazards)",
+              "Implement collision detection and avoidance",
+              "Add obstacle movement patterns",
+              "Create obstacle spawn system",
+              "Implement obstacle difficulty scaling",
+              "Add visual and audio feedback for obstacles",
+              "Create obstacle prediction system"
+            ],
+            "deliverables": [
+              "Obstacle type variety",
+              "Collision detection system",
+              "Obstacle movement patterns",
+              "Obstacle spawn system",
+              "Difficulty scaling",
+              "Obstacle feedback"
+            ],
+            "validation": [
+              "Obstacles are properly detected",
+              "Avoidance mechanics work",
+              "Movement patterns are varied",
+              "Spawn system functions correctly",
+              "Difficulty scales appropriately",
+              "Feedback is clear"
+            ]
+          }
+        },
+        "8.5": {
+          "title": "Implement scoring based on accuracy and speed",
+          "prompt": {
+            "role": "Godot Scoring System Specialist",
+            "context": "Implement comprehensive scoring system for delivery accuracy and speed",
+            "instructions": [
+              "Create scoring system for delivery accuracy",
+              "Implement speed-based scoring multipliers",
+              "Add combo system for consecutive deliveries",
+              "Create time-based scoring bonuses",
+              "Implement accuracy penalties for missed deliveries",
+              "Add streak bonuses for perfect deliveries",
+              "Create score display and feedback"
+            ],
+            "deliverables": [
+              "Accuracy scoring system",
+              "Speed-based multipliers",
+              "Combo system",
+              "Time bonuses",
+              "Penalty system",
+              "Streak bonuses",
+              "Score display"
+            ],
+            "validation": [
+              "Accuracy scoring works correctly",
+              "Speed multipliers function properly",
+              "Combo system tracks correctly",
+              "Time bonuses are awarded",
+              "Penalties are applied correctly",
+              "Streaks are tracked",
+              "Score display is clear"
+            ]
+          }
+        },
+        "8.6": {
+          "title": "Design multiple delivery routes",
+          "prompt": {
+            "role": "Godot Route Design Specialist",
+            "context": "Design multiple delivery routes with varying difficulty",
+            "instructions": [
+              "Create multiple delivery route layouts",
+              "Implement route difficulty progression",
+              "Add route-specific obstacles and challenges",
+              "Create route time limits and scoring",
+              "Implement route selection system",
+              "Add route completion tracking",
+              "Create route unlock system"
+            ],
+            "deliverables": [
+              "Multiple route layouts",
+              "Difficulty progression",
+              "Route-specific challenges",
+              "Time limits and scoring",
+              "Route selection system",
+              "Completion tracking"
+            ],
+            "validation": [
+              "Routes are varied and interesting",
+              "Difficulty progresses appropriately",
+              "Challenges are route-specific",
+              "Time limits are balanced",
+              "Selection system works",
+              "Completion is tracked correctly"
+            ]
+          }
+        },
+        "8.7": {
+          "title": "Integrate with launcher payment system",
+          "prompt": {
+            "role": "Payment Integration Specialist",
+            "context": "Integrate Paperboy module with the launcher payment system",
+            "instructions": [
+              "Connect Paperboy module to launcher payment verification",
+              "Implement payment status checking on module load",
+              "Add payment validation before game start",
+              "Create payment timeout handling",
+              "Add payment receipt display",
+              "Implement graceful payment failure handling",
+              "Add payment analytics tracking"
+            ],
+            "deliverables": [
+              "Payment verification integration",
+              "Payment status checking",
+              "Payment validation system",
+              "Timeout handling",
+              "Receipt display",
+              "Failure handling",
+              "Analytics tracking"
+            ],
+            "validation": [
+              "Payment verification works",
+              "Status checking is accurate",
+              "Validation prevents unauthorized access",
+              "Timeouts are handled properly",
+              "Receipts display correctly",
+              "Failures are handled gracefully",
+              "Analytics are tracked"
+            ]
+          }
+        },
+        "8.8": {
+          "title": "Create comprehensive gameplay tests",
+          "prompt": {
+            "role": "Godot Testing Specialist",
+            "context": "Create comprehensive tests for Paperboy module gameplay",
+            "instructions": [
+              "Create test files for all Paperboy module components",
+              "Test isometric movement and camera",
+              "Test delivery target system",
+              "Test obstacle avoidance mechanics",
+              "Test scoring and accuracy systems",
+              "Test route design and progression",
+              "Test payment integration"
+            ],
+            "deliverables": [
+              "Comprehensive test suite for Paperboy module",
+              "Movement and camera tests",
+              "Delivery system tests",
+              "Obstacle avoidance tests",
+              "Scoring system tests",
+              "Route design tests",
+              "Payment integration tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_9": {
+      "id": "9",
+      "title": "Implement Contra module - run-and-gun shooter",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["8"],
+      "subtasks": {
+        "9.1": {
+          "title": "Create Contra module directory structure",
+          "prompt": {
+            "role": "Godot Module Structure Specialist",
+            "context": "Set up the Contra module directory structure and basic files",
+            "instructions": [
+              "Create /modules/contra/ directory structure",
+              "Create Main.tscn as the entry point",
+              "Create GameManager.gd for core game logic",
+              "Create Player.gd for player controller",
+              "Create Level.gd for level management",
+              "Create test_*.gd files for testing",
+              "Set up proper scene hierarchy and node structure"
+            ],
+            "deliverables": [
+              "Contra module directory structure",
+              "Main.tscn entry scene",
+              "Core game script files",
+              "Test file structure",
+              "Proper scene hierarchy"
+            ],
+            "validation": [
+              "Directory structure is complete",
+              "Main.tscn loads without errors",
+              "Script files are properly structured",
+              "Test files are in place",
+              "Scene hierarchy is correct"
+            ]
+          }
+        },
+        "9.2": {
+          "title": "Implement scrolling shooter mechanics",
+          "prompt": {
+            "role": "Godot Shooter Mechanics Specialist",
+            "context": "Implement scrolling shooter mechanics for Contra-style gameplay",
+            "instructions": [
+              "Create horizontal scrolling camera system",
+              "Implement player movement and positioning",
+              "Add scrolling background and parallax effects",
+              "Create level progression through scrolling",
+              "Implement screen boundaries and wrapping",
+              "Add scrolling speed control",
+              "Create smooth scrolling transitions"
+            ],
+            "deliverables": [
+              "Horizontal scrolling system",
+              "Player movement mechanics",
+              "Parallax background effects",
+              "Level progression system",
+              "Screen boundary handling",
+              "Scrolling speed control"
+            ],
+            "validation": [
+              "Scrolling is smooth and responsive",
+              "Player movement works correctly",
+              "Parallax effects display properly",
+              "Level progression works",
+              "Boundaries are handled correctly",
+              "Speed control functions"
+            ]
+          }
+        },
+        "9.3": {
+          "title": "Build enemy spawning and AI systems",
+          "prompt": {
+            "role": "Godot Enemy AI Specialist",
+            "context": "Implement enemy spawning and AI systems for shooter gameplay",
+            "instructions": [
+              "Create enemy spawning system with patterns",
+              "Implement different enemy types and behaviors",
+              "Add enemy movement patterns and AI",
+              "Create enemy attack patterns and cooldowns",
+              "Implement enemy health and damage systems",
+              "Add enemy death and explosion effects",
+              "Create enemy difficulty scaling"
+            ],
+            "deliverables": [
+              "Enemy spawning system",
+              "Enemy type variety",
+              "Movement and AI patterns",
+              "Attack patterns and cooldowns",
+              "Health and damage systems",
+              "Death effects",
+              "Difficulty scaling"
+            ],
+            "validation": [
+              "Spawning works correctly",
+              "Enemy types are varied",
+              "AI behaves intelligently",
+              "Attack patterns are effective",
+              "Health systems work",
+              "Effects display properly",
+              "Difficulty scales appropriately"
+            ]
+          }
+        },
+        "9.4": {
+          "title": "Create weapon systems and bullet collision",
+          "prompt": {
+            "role": "Godot Weapon System Specialist",
+            "context": "Implement weapon systems and bullet collision for shooter gameplay",
+            "instructions": [
+              "Create weapon system with different weapon types",
+              "Implement bullet spawning and movement",
+              "Add bullet collision detection with enemies",
+              "Create weapon switching and power-ups",
+              "Implement ammo system and reloading",
+              "Add weapon effects and visual feedback",
+              "Create weapon upgrade system"
+            ],
+            "deliverables": [
+              "Weapon system implementation",
+              "Bullet spawning and movement",
+              "Collision detection system",
+              "Weapon switching system",
+              "Ammo and reload system",
+              "Weapon effects",
+              "Upgrade system"
+            ],
+            "validation": [
+              "Weapons function correctly",
+              "Bullets move and collide properly",
+              "Collision detection is accurate",
+              "Weapon switching works",
+              "Ammo system functions",
+              "Effects display correctly",
+              "Upgrades work properly"
+            ]
+          }
+        },
+        "9.5": {
+          "title": "Implement player health and lives system",
+          "prompt": {
+            "role": "Godot Health System Specialist",
+            "context": "Implement player health and lives system for shooter gameplay",
+            "instructions": [
+              "Create player health system with damage handling",
+              "Implement lives system and respawn mechanics",
+              "Add health display and UI indicators",
+              "Create invulnerability frames after damage",
+              "Implement health pickups and power-ups",
+              "Add game over and restart mechanics",
+              "Create health regeneration system"
+            ],
+            "deliverables": [
+              "Player health system",
+              "Lives and respawn mechanics",
+              "Health UI indicators",
+              "Invulnerability frames",
+              "Health pickups",
+              "Game over system",
+              "Health regeneration"
+            ],
+            "validation": [
+              "Health system works correctly",
+              "Lives and respawn function",
+              "UI displays properly",
+              "Invulnerability frames work",
+              "Pickups function correctly",
+              "Game over works properly",
+              "Regeneration functions"
+            ]
+          }
+        },
+        "9.6": {
+          "title": "Add power-up and weapon upgrade mechanics",
+          "prompt": {
+            "role": "Godot Power-up System Specialist",
+            "context": "Implement power-up and weapon upgrade mechanics",
+            "instructions": [
+              "Create power-up items (weapon upgrades, health, shields)",
+              "Implement power-up collection and activation",
+              "Add temporary power-up effects and duration",
+              "Create weapon upgrade progression system",
+              "Implement power-up spawn patterns",
+              "Add visual effects for power-ups",
+              "Create power-up stacking and combination effects"
+            ],
+            "deliverables": [
+              "Power-up items system",
+              "Collection and activation mechanics",
+              "Temporary effects and duration",
+              "Weapon upgrade progression",
+              "Power-up spawn patterns",
+              "Visual effects",
+              "Stacking and combination effects"
+            ],
+            "validation": [
+              "Power-ups are collectible",
+              "Activation works correctly",
+              "Effects function properly",
+              "Progression works",
+              "Spawn patterns are varied",
+              "Effects display correctly",
+              "Stacking works properly"
+            ]
+          }
+        },
+        "9.7": {
+          "title": "Integrate with launcher payment system",
+          "prompt": {
+            "role": "Payment Integration Specialist",
+            "context": "Integrate Contra module with the launcher payment system",
+            "instructions": [
+              "Connect Contra module to launcher payment verification",
+              "Implement payment status checking on module load",
+              "Add payment validation before game start",
+              "Create payment timeout handling",
+              "Add payment receipt display",
+              "Implement graceful payment failure handling",
+              "Add payment analytics tracking"
+            ],
+            "deliverables": [
+              "Payment verification integration",
+              "Payment status checking",
+              "Payment validation system",
+              "Timeout handling",
+              "Receipt display",
+              "Failure handling",
+              "Analytics tracking"
+            ],
+            "validation": [
+              "Payment verification works",
+              "Status checking is accurate",
+              "Validation prevents unauthorized access",
+              "Timeouts are handled properly",
+              "Receipts display correctly",
+              "Failures are handled gracefully",
+              "Analytics are tracked"
+            ]
+          }
+        },
+        "9.8": {
+          "title": "Create comprehensive gameplay tests",
+          "prompt": {
+            "role": "Godot Testing Specialist",
+            "context": "Create comprehensive tests for Contra module gameplay",
+            "instructions": [
+              "Create test files for all Contra module components",
+              "Test scrolling mechanics and camera",
+              "Test enemy spawning and AI",
+              "Test weapon systems and bullet collision",
+              "Test health and lives systems",
+              "Test power-up and upgrade mechanics",
+              "Test payment integration"
+            ],
+            "deliverables": [
+              "Comprehensive test suite for Contra module",
+              "Scrolling and camera tests",
+              "Enemy AI tests",
+              "Weapon system tests",
+              "Health system tests",
+              "Power-up system tests",
+              "Payment integration tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_10": {
+      "id": "10",
+      "title": "Implement Tekken module - 2½-D fighter with Castagne plugin",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["9"],
+      "subtasks": {
+        "10.1": {
+          "title": "Create Tekken module directory structure",
+          "prompt": {
+            "role": "Godot Module Structure Specialist",
+            "context": "Set up the Tekken module directory structure and basic files",
+            "instructions": [
+              "Create /modules/tekken/ directory structure",
+              "Create Main.tscn as the entry point",
+              "Create GameManager.gd for core game logic",
+              "Create Player.gd for player controller",
+              "Create Level.gd for level management",
+              "Create test_*.gd files for testing",
+              "Set up proper scene hierarchy and node structure"
+            ],
+            "deliverables": [
+              "Tekken module directory structure",
+              "Main.tscn entry scene",
+              "Core game script files",
+              "Test file structure",
+              "Proper scene hierarchy"
+            ],
+            "validation": [
+              "Directory structure is complete",
+              "Main.tscn loads without errors",
+              "Script files are properly structured",
+              "Test files are in place",
+              "Scene hierarchy is correct"
+            ]
+          }
+        },
+        "10.2": {
+          "title": "Install and configure Castagne plugin",
+          "prompt": {
+            "role": "Castagne Plugin Integration Specialist",
+            "context": "Install and configure the Castagne plugin for fighting game mechanics",
+            "instructions": [
+              "Download and install Castagne plugin (version 0.9.2)",
+              "Configure Castagne plugin settings",
+              "Set up Castagne project structure",
+              "Configure Castagne for 2½-D fighting mechanics",
+              "Set up Castagne input system",
+              "Configure Castagne animation system",
+              "Test Castagne plugin functionality"
+            ],
+            "deliverables": [
+              "Castagne plugin installation",
+              "Plugin configuration",
+              "Project structure setup",
+              "2½-D fighting configuration",
+              "Input system setup",
+              "Animation system setup"
+            ],
+            "validation": [
+              "Plugin installs correctly",
+              "Configuration works properly",
+              "Project structure is correct",
+              "Fighting mechanics function",
+              "Input system works",
+              "Animation system functions"
+            ]
+          }
+        },
+        "10.3": {
+          "title": "Implement basic character selection system",
+          "prompt": {
+            "role": "Godot Character Selection Specialist",
+            "context": "Implement character selection system for fighting game",
+            "instructions": [
+              "Create character selection UI",
+              "Implement character roster and stats",
+              "Add character preview and information",
+              "Create character selection logic",
+              "Implement character loading system",
+              "Add character customization options",
+              "Create character unlock system"
+            ],
+            "deliverables": [
+              "Character selection UI",
+              "Character roster system",
+              "Character preview system",
+              "Selection logic",
+              "Character loading system",
+              "Customization options",
+              "Unlock system"
+            ],
+            "validation": [
+              "UI displays correctly",
+              "Roster works properly",
+              "Previews function correctly",
+              "Selection logic works",
+              "Loading system functions",
+              "Customization works",
+              "Unlock system functions"
+            ]
+          }
+        },
+        "10.4": {
+          "title": "Create fighting game mechanics and combos",
+          "prompt": {
+            "role": "Godot Fighting Game Specialist",
+            "context": "Implement fighting game mechanics and combo system",
+            "instructions": [
+              "Implement basic fighting game controls",
+              "Create combo system with timing windows",
+              "Add special moves and techniques",
+              "Implement blocking and dodging mechanics",
+              "Create hit detection and damage system",
+              "Add combo counter and display",
+              "Implement fighting game physics"
+            ],
+            "deliverables": [
+              "Fighting game controls",
+              "Combo system implementation",
+              "Special moves system",
+              "Blocking and dodging mechanics",
+              "Hit detection and damage",
+              "Combo counter display",
+              "Fighting game physics"
+            ],
+            "validation": [
+              "Controls are responsive",
+              "Combos work correctly",
+              "Special moves function",
+              "Blocking/dodging works",
+              "Hit detection is accurate",
+              "Counter displays correctly",
+              "Physics behave realistically"
+            ]
+          }
+        },
+        "10.5": {
+          "title": "Build health and round management system",
+          "prompt": {
+            "role": "Godot Health Management Specialist",
+            "context": "Implement health and round management for fighting game",
+            "instructions": [
+              "Create health bar system for both players",
+              "Implement round system with win conditions",
+              "Add round timer and time limits",
+              "Create round win/loss logic",
+              "Implement match system with multiple rounds",
+              "Add health regeneration between rounds",
+              "Create round transition animations"
+            ],
+            "deliverables": [
+              "Health bar system",
+              "Round system implementation",
+              "Round timer system",
+              "Win/loss logic",
+              "Match system",
+              "Health regeneration",
+              "Round transitions"
+            ],
+            "validation": [
+              "Health bars display correctly",
+              "Rounds function properly",
+              "Timers work correctly",
+              "Win/loss logic works",
+              "Match system functions",
+              "Regeneration works",
+              "Transitions are smooth"
+            ]
+          }
+        },
+        "10.6": {
+          "title": "Implement basic AI for computer opponents",
+          "prompt": {
+            "role": "Godot AI Specialist",
+            "context": "Implement AI for computer opponents in fighting game",
+            "instructions": [
+              "Create AI decision-making system",
+              "Implement different AI difficulty levels",
+              "Add AI attack patterns and strategies",
+              "Create AI defense and blocking logic",
+              "Implement AI combo execution",
+              "Add AI personality and behavior patterns",
+              "Create AI learning and adaptation"
+            ],
+            "deliverables": [
+              "AI decision-making system",
+              "Difficulty level implementation",
+              "Attack patterns and strategies",
+              "Defense and blocking logic",
+              "Combo execution system",
+              "Personality and behavior patterns",
+              "Learning and adaptation"
+            ],
+            "validation": [
+              "AI makes intelligent decisions",
+              "Difficulty levels work",
+              "Attack patterns are varied",
+              "Defense logic works",
+              "Combos are executed properly",
+              "Personalities are distinct",
+              "Learning functions correctly"
+            ]
+          }
+        },
+        "10.7": {
+          "title": "Integrate with launcher payment system",
+          "prompt": {
+            "role": "Payment Integration Specialist",
+            "context": "Integrate Tekken module with the launcher payment system",
+            "instructions": [
+              "Connect Tekken module to launcher payment verification",
+              "Implement payment status checking on module load",
+              "Add payment validation before game start",
+              "Create payment timeout handling",
+              "Add payment receipt display",
+              "Implement graceful payment failure handling",
+              "Add payment analytics tracking"
+            ],
+            "deliverables": [
+              "Payment verification integration",
+              "Payment status checking",
+              "Payment validation system",
+              "Timeout handling",
+              "Receipt display",
+              "Failure handling",
+              "Analytics tracking"
+            ],
+            "validation": [
+              "Payment verification works",
+              "Status checking is accurate",
+              "Validation prevents unauthorized access",
+              "Timeouts are handled properly",
+              "Receipts display correctly",
+              "Failures are handled gracefully",
+              "Analytics are tracked"
+            ]
+          }
+        },
+        "10.8": {
+          "title": "Create comprehensive gameplay tests",
+          "prompt": {
+            "role": "Godot Testing Specialist",
+            "context": "Create comprehensive tests for Tekken module gameplay",
+            "instructions": [
+              "Create test files for all Tekken module components",
+              "Test Castagne plugin integration",
+              "Test character selection system",
+              "Test fighting game mechanics and combos",
+              "Test health and round management",
+              "Test AI opponent behavior",
+              "Test payment integration"
+            ],
+            "deliverables": [
+              "Comprehensive test suite for Tekken module",
+              "Castagne integration tests",
+              "Character selection tests",
+              "Fighting mechanics tests",
+              "Health and round tests",
+              "AI behavior tests",
+              "Payment integration tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_11": {
+      "id": "11",
+      "title": "Complete Lightning payment flow with error handling",
+      "priority": "medium",
+      "complexity": "high",
+      "dependencies": ["4", "10"],
+      "subtasks": {
+        "11.1": {
+          "title": "Enhance payment system with comprehensive error handling",
+          "prompt": {
+            "role": "Lightning Payment Error Handling Specialist",
+            "context": "Implement comprehensive error handling for all payment flows",
+            "instructions": [
+              "Implement network connection failure handling",
+              "Add payment timeout error handling",
+              "Create invoice creation error handling",
+              "Implement WebSocket connection failure handling",
+              "Add payment validation error handling",
+              "Create user-friendly error messages",
+              "Implement error recovery mechanisms"
+            ],
+            "deliverables": [
+              "Network failure handling",
+              "Timeout error handling",
+              "Invoice creation error handling",
+              "WebSocket failure handling",
+              "Validation error handling",
+              "User-friendly error messages",
+              "Error recovery mechanisms"
+            ],
+            "validation": [
+              "All error scenarios are handled",
+              "Error messages are user-friendly",
+              "Recovery mechanisms work correctly",
+              "Errors are properly logged",
+              "System degrades gracefully"
+            ]
+          }
+        },
+        "11.2": {
+          "title": "Implement payment analytics and reporting",
+          "prompt": {
+            "role": "Payment Analytics Specialist",
+            "context": "Implement comprehensive payment analytics and reporting system",
+            "instructions": [
+              "Create payment success rate tracking",
+              "Implement payment time analytics",
+              "Add payment amount analytics",
+              "Create user payment behavior tracking",
+              "Implement payment failure analysis",
+              "Add real-time payment monitoring",
+              "Create payment performance reports"
+            ],
+            "deliverables": [
+              "Payment success rate tracking",
+              "Payment time analytics",
+              "Payment amount analytics",
+              "User behavior tracking",
+              "Failure analysis",
+              "Real-time monitoring",
+              "Performance reports"
+            ],
+            "validation": [
+              "Analytics are accurate",
+              "Tracking works correctly",
+              "Reports are generated",
+              "Monitoring is real-time",
+              "Data is properly stored"
+            ]
+          }
+        },
+        "11.3": {
+          "title": "Add receipt generation capabilities",
+          "prompt": {
+            "role": "Receipt Generation Specialist",
+            "context": "Implement comprehensive receipt generation for Lightning payments",
+            "instructions": [
+              "Create receipt generation system",
+              "Implement receipt formatting and styling",
+              "Add receipt storage and retrieval",
+              "Create receipt validation system",
+              "Implement receipt sharing capabilities",
+              "Add receipt customization options",
+              "Create receipt archiving system"
+            ],
+            "deliverables": [
+              "Receipt generation system",
+              "Receipt formatting and styling",
+              "Receipt storage and retrieval",
+              "Receipt validation system",
+              "Receipt sharing capabilities",
+              "Receipt customization options",
+              "Receipt archiving system"
+            ],
+            "validation": [
+              "Receipts are generated correctly",
+              "Formatting is professional",
+              "Storage works properly",
+              "Validation is accurate",
+              "Sharing functions correctly",
+              "Customization works",
+              "Archiving functions"
+            ]
+          }
+        },
+        "11.4": {
+          "title": "Test payment flows across different Lightning implementations",
+          "prompt": {
+            "role": "Lightning Network Testing Specialist",
+            "context": "Test payment flows across different Lightning network implementations",
+            "instructions": [
+              "Test payment flows with LND implementation",
+              "Test payment flows with Core Lightning",
+              "Test payment flows with Eclair",
+              "Test payment flows with different wallet types",
+              "Test payment flows with different network conditions",
+              "Test payment flows with different payment amounts",
+              "Create comprehensive test reports"
+            ],
+            "deliverables": [
+              "LND payment flow tests",
+              "Core Lightning payment flow tests",
+              "Eclair payment flow tests",
+              "Wallet compatibility tests",
+              "Network condition tests",
+              "Payment amount tests",
+              "Comprehensive test reports"
+            ],
+            "validation": [
+              "All implementations work correctly",
+              "Wallet compatibility is verified",
+              "Network conditions are handled",
+              "Payment amounts work properly",
+              "Test reports are comprehensive",
+              "All tests pass successfully"
+            ]
+          }
+        }
+      }
+    },
+    "task_12": {
+      "id": "12",
+      "title": "Implement Ordinals inscription system for game assets",
+      "priority": "low",
+      "complexity": "high",
+      "dependencies": ["11"],
+      "subtasks": {
+        "12.1": {
+          "title": "Research and implement Ordinals API integration",
+          "prompt": {
+            "role": "Bitcoin Ordinals API Specialist",
+            "context": "Research and implement Ordinals API integration for asset inscription",
+            "instructions": [
+              "Research Ordinals API documentation and endpoints",
+              "Implement Ordinals API client for inscription creation",
+              "Create asset preparation and validation system",
+              "Implement inscription submission and tracking",
+              "Add inscription confirmation and verification",
+              "Create error handling for inscription failures",
+              "Implement inscription status monitoring"
+            ],
+            "deliverables": [
+              "Ordinals API client implementation",
+              "Asset preparation system",
+              "Inscription submission system",
+              "Confirmation and verification system",
+              "Error handling for inscriptions",
+              "Status monitoring system"
+            ],
+            "validation": [
+              "API integration works correctly",
+              "Asset preparation functions",
+              "Inscriptions are submitted successfully",
+              "Confirmations are verified",
+              "Errors are handled properly",
+              "Status monitoring works"
+            ]
+          }
+        },
+        "12.2": {
+          "title": "Create asset inscription workflow",
+          "prompt": {
+            "role": "Asset Inscription Workflow Specialist",
+            "context": "Create comprehensive workflow for game asset inscription",
+            "instructions": [
+              "Create asset selection and preparation workflow",
+              "Implement asset validation and quality checks",
+              "Create inscription metadata generation",
+              "Implement inscription fee calculation",
+              "Add inscription queue management",
+              "Create inscription progress tracking",
+              "Implement inscription completion notifications"
+            ],
+            "deliverables": [
+              "Asset selection workflow",
+              "Asset validation system",
+              "Metadata generation system",
+              "Fee calculation system",
+              "Queue management system",
+              "Progress tracking system",
+              "Completion notifications"
+            ],
+            "validation": [
+              "Workflow is user-friendly",
+              "Validation is comprehensive",
+              "Metadata is generated correctly",
+              "Fees are calculated accurately",
+              "Queue management works",
+              "Progress is tracked properly",
+              "Notifications are sent"
+            ]
+          }
+        },
+        "12.3": {
+          "title": "Implement asset verification and validation",
+          "prompt": {
+            "role": "Asset Verification Specialist",
+            "context": "Implement comprehensive asset verification and validation system",
+            "instructions": [
+              "Create asset integrity verification system",
+              "Implement asset format validation",
+              "Add asset size and quality checks",
+              "Create asset metadata validation",
+              "Implement asset ownership verification",
+              "Add asset uniqueness checking",
+              "Create asset compatibility validation"
+            ],
+            "deliverables": [
+              "Asset integrity verification",
+              "Format validation system",
+              "Size and quality checks",
+              "Metadata validation",
+              "Ownership verification",
+              "Uniqueness checking",
+              "Compatibility validation"
+            ],
+            "validation": [
+              "Integrity verification works",
+              "Format validation is accurate",
+              "Size and quality checks pass",
+              "Metadata validation works",
+              "Ownership verification functions",
+              "Uniqueness checking works",
+              "Compatibility validation passes"
+            ]
+          }
+        },
+        "12.4": {
+          "title": "Add asset ownership tracking system",
+          "prompt": {
+            "role": "Asset Ownership Tracking Specialist",
+            "context": "Implement comprehensive asset ownership tracking system",
+            "instructions": [
+              "Create asset ownership database",
+              "Implement ownership transfer system",
+              "Add ownership verification system",
+              "Create ownership history tracking",
+              "Implement ownership dispute resolution",
+              "Add ownership analytics and reporting",
+              "Create ownership security measures"
+            ],
+            "deliverables": [
+              "Asset ownership database",
+              "Ownership transfer system",
+              "Ownership verification system",
+              "Ownership history tracking",
+              "Dispute resolution system",
+              "Ownership analytics",
+              "Security measures"
+            ],
+            "validation": [
+              "Database functions correctly",
+              "Transfer system works",
+              "Verification is accurate",
+              "History is tracked properly",
+              "Dispute resolution works",
+              "Analytics are generated",
+              "Security measures protect assets"
+            ]
+          }
+        },
+        "12.5": {
+          "title": "Create asset metadata management",
+          "prompt": {
+            "role": "Asset Metadata Management Specialist",
+            "context": "Implement comprehensive asset metadata management system",
+            "instructions": [
+              "Create metadata schema for game assets",
+              "Implement metadata storage and retrieval",
+              "Add metadata search and filtering",
+              "Create metadata versioning system",
+              "Implement metadata validation",
+              "Add metadata export and import",
+              "Create metadata analytics"
+            ],
+            "deliverables": [
+              "Metadata schema",
+              "Metadata storage system",
+              "Search and filtering system",
+              "Versioning system",
+              "Metadata validation",
+              "Export and import system",
+              "Metadata analytics"
+            ],
+            "validation": [
+              "Schema is comprehensive",
+              "Storage works correctly",
+              "Search and filtering function",
+              "Versioning works properly",
+              "Validation is accurate",
+              "Export/import functions",
+              "Analytics are generated"
+            ]
+          }
+        },
+        "12.6": {
+          "title": "Implement asset retrieval and caching",
+          "prompt": {
+            "role": "Asset Retrieval and Caching Specialist",
+            "context": "Implement efficient asset retrieval and caching system",
+            "instructions": [
+              "Create asset retrieval system from Ordinals",
+              "Implement asset caching for performance",
+              "Add asset download and storage",
+              "Create asset update and synchronization",
+              "Implement asset compression and optimization",
+              "Add asset delivery optimization",
+              "Create asset backup and recovery"
+            ],
+            "deliverables": [
+              "Asset retrieval system",
+              "Caching system",
+              "Download and storage system",
+              "Update and synchronization",
+              "Compression and optimization",
+              "Delivery optimization",
+              "Backup and recovery"
+            ],
+            "validation": [
+              "Retrieval works efficiently",
+              "Caching improves performance",
+              "Download and storage function",
+              "Updates work correctly",
+              "Compression is effective",
+              "Delivery is optimized",
+              "Backup and recovery work"
+            ]
+          }
+        },
+        "12.7": {
+          "title": "Add comprehensive asset testing",
+          "prompt": {
+            "role": "Asset Testing Specialist",
+            "context": "Create comprehensive testing for asset inscription system",
+            "instructions": [
+              "Create unit tests for asset inscription",
+              "Implement integration tests for Ordinals API",
+              "Add performance tests for asset retrieval",
+              "Create security tests for asset ownership",
+              "Implement compatibility tests for different assets",
+              "Add stress tests for high-volume operations",
+              "Create end-to-end asset workflow tests"
+            ],
+            "deliverables": [
+              "Unit tests for inscription",
+              "Integration tests for API",
+              "Performance tests",
+              "Security tests",
+              "Compatibility tests",
+              "Stress tests",
+              "End-to-end tests"
+            ],
+            "validation": [
+              "All tests pass successfully",
+              "Test coverage is comprehensive",
+              "Edge cases are tested",
+              "Performance tests are included",
+              "Integration tests work correctly"
+            ]
+          }
+        }
+      }
+    },
+    "task_13": {
+      "id": "13",
+      "title": "Create comprehensive testing suite with pytest-godot",
+      "priority": "medium",
+      "complexity": "medium",
+      "dependencies": ["12"],
+      "subtasks": {
+        "13.1": {
+          "title": "Set up pytest-godot testing framework",
+          "prompt": {
+            "role": "pytest-godot Testing Framework Specialist",
+            "context": "Set up comprehensive pytest-godot testing framework",
+            "instructions": [
+              "Install and configure pytest-godot",
+              "Set up test directory structure",
+              "Configure test environment variables",
+              "Create test configuration files",
+              "Set up test data and fixtures",
+              "Configure test reporting and coverage",
+              "Create test automation scripts"
+            ],
+            "deliverables": [
+              "pytest-godot installation and configuration",
+              "Test directory structure",
+              "Environment variable setup",
+              "Test configuration files",
+              "Test data and fixtures",
+              "Test reporting and coverage",
+              "Test automation scripts"
+            ],
+            "validation": [
+              "pytest-godot is properly installed",
+              "Directory structure is correct",
+              "Environment variables are set",
+              "Configuration files work",
+              "Fixtures are available",
+              "Reporting functions correctly",
+              "Automation scripts run"
+            ]
+          }
+        },
+        "13.2": {
+          "title": "Create unit tests for all game modules",
+          "prompt": {
+            "role": "Game Module Testing Specialist",
+            "context": "Create comprehensive unit tests for all game modules",
+            "instructions": [
+              "Create unit tests for Mario module components",
+              "Create unit tests for Zelda module components",
+              "Create unit tests for Paperboy module components",
+              "Create unit tests for Contra module components",
+              "Create unit tests for Tekken module components",
+              "Create unit tests for shared components",
+              "Implement test data and mock objects"
+            ],
+            "deliverables": [
+              "Mario module unit tests",
+              "Zelda module unit tests",
+              "Paperboy module unit tests",
+              "Contra module unit tests",
+              "Tekken module unit tests",
+              "Shared component unit tests",
+              "Test data and mock objects"
+            ],
+            "validation": [
+              "All unit tests pass",
+              "Test coverage is comprehensive",
+              "Mock objects work correctly",
+              "Test data is appropriate",
+              "Tests are maintainable",
+              "Performance is acceptable"
+            ]
+          }
+        },
+        "13.3": {
+          "title": "Implement integration tests for payment systems",
+          "prompt": {
+            "role": "Payment System Testing Specialist",
+            "context": "Create comprehensive integration tests for payment systems",
+            "instructions": [
+              "Create integration tests for LNbitsClient",
+              "Implement payment flow integration tests",
+              "Add WebSocket connection integration tests",
+              "Create payment validation integration tests",
+              "Implement error handling integration tests",
+              "Add payment analytics integration tests",
+              "Create end-to-end payment workflow tests"
+            ],
+            "deliverables": [
+              "LNbitsClient integration tests",
+              "Payment flow integration tests",
+              "WebSocket integration tests",
+              "Payment validation integration tests",
+              "Error handling integration tests",
+              "Payment analytics integration tests",
+              "End-to-end payment tests"
+            ],
+            "validation": [
+              "All integration tests pass",
+              "Payment flows work correctly",
+              "WebSocket connections are stable",
+              "Validation is comprehensive",
+              "Error handling works",
+              "Analytics are accurate",
+              "End-to-end workflows function"
+            ]
+          }
+        },
+        "13.4": {
+          "title": "Add payment flow tests with mock responses",
+          "prompt": {
+            "role": "Payment Mock Testing Specialist",
+            "context": "Create comprehensive payment flow tests with mock responses",
+            "instructions": [
+              "Create mock Lightning payment responses",
+              "Implement mock WebSocket message handling",
+              "Add mock invoice creation responses",
+              "Create mock payment settlement responses",
+              "Implement mock error response handling",
+              "Add mock timeout scenario testing",
+              "Create mock network failure testing"
+            ],
+            "deliverables": [
+              "Mock Lightning payment responses",
+              "Mock WebSocket message handling",
+              "Mock invoice creation responses",
+              "Mock payment settlement responses",
+              "Mock error response handling",
+              "Mock timeout scenario testing",
+              "Mock network failure testing"
+            ],
+            "validation": [
+              "Mock responses are realistic",
+              "Message handling works correctly",
+              "Invoice creation mocks work",
+              "Settlement mocks function",
+              "Error handling mocks work",
+              "Timeout scenarios are tested",
+              "Network failure mocks work"
+            ]
+          }
+        },
+        "13.5": {
+          "title": "Create performance tests for game modules",
+          "prompt": {
+            "role": "Performance Testing Specialist",
+            "context": "Create comprehensive performance tests for game modules",
+            "instructions": [
+              "Create frame rate performance tests",
+              "Implement memory usage performance tests",
+              "Add loading time performance tests",
+              "Create asset loading performance tests",
+              "Implement payment processing performance tests",
+              "Add stress tests for high-load scenarios",
+              "Create performance benchmarking tests"
+            ],
+            "deliverables": [
+              "Frame rate performance tests",
+              "Memory usage performance tests",
+              "Loading time performance tests",
+              "Asset loading performance tests",
+              "Payment processing performance tests",
+              "Stress tests for high-load scenarios",
+              "Performance benchmarking tests"
+            ],
+            "validation": [
+              "Frame rates meet requirements",
+              "Memory usage is acceptable",
+              "Loading times are optimized",
+              "Asset loading is efficient",
+              "Payment processing is fast",
+              "Stress tests pass",
+              "Benchmarks are established"
+            ]
+          }
+        },
+        "13.6": {
+          "title": "Implement cross-platform compatibility tests",
+          "prompt": {
+            "role": "Cross-Platform Testing Specialist",
+            "context": "Create comprehensive cross-platform compatibility tests",
+            "instructions": [
+              "Create Windows compatibility tests",
+              "Implement Linux compatibility tests",
+              "Add macOS compatibility tests",
+              "Create different screen resolution tests",
+              "Implement different input device tests",
+              "Add different network condition tests",
+              "Create platform-specific feature tests"
+            ],
+            "deliverables": [
+              "Windows compatibility tests",
+              "Linux compatibility tests",
+              "macOS compatibility tests",
+              "Screen resolution tests",
+              "Input device tests",
+              "Network condition tests",
+              "Platform-specific feature tests"
+            ],
+            "validation": [
+              "All platforms are supported",
+              "Screen resolutions work",
+              "Input devices function",
+              "Network conditions are handled",
+              "Platform features work",
+              "Compatibility is verified",
+              "Tests pass on all platforms"
+            ]
+          }
+        },
+        "13.7": {
+          "title": "Add automated test reporting and coverage",
+          "prompt": {
+            "role": "Test Reporting and Coverage Specialist",
+            "context": "Implement comprehensive automated test reporting and coverage",
+            "instructions": [
+              "Create automated test reporting system",
+              "Implement test coverage analysis",
+              "Add test result visualization",
+              "Create test performance metrics",
+              "Implement test failure analysis",
+              "Add test trend analysis",
+              "Create test documentation generation"
+            ],
+            "deliverables": [
+              "Automated test reporting system",
+              "Test coverage analysis",
+              "Test result visualization",
+              "Test performance metrics",
+              "Test failure analysis",
+              "Test trend analysis",
+              "Test documentation generation"
+            ],
+            "validation": [
+              "Reporting is automated",
+              "Coverage is comprehensive",
+              "Visualization is clear",
+              "Metrics are accurate",
+              "Failure analysis works",
+              "Trend analysis functions",
+              "Documentation is generated"
+            ]
+          }
+        }
+      }
+    },
+    "task_14": {
+      "id": "14",
+      "title": "Set up GitHub Actions CI/CD pipeline",
+      "priority": "medium",
+      "complexity": "medium",
+      "dependencies": ["13"],
+      "subtasks": {
+        "14.1": {
+          "title": "Create GitHub Actions workflow configuration",
+          "prompt": {
+            "role": "GitHub Actions CI/CD Specialist",
+            "context": "Create comprehensive GitHub Actions workflow configuration",
+            "instructions": [
+              "Create main workflow configuration file",
+              "Set up workflow triggers and conditions",
+              "Configure workflow environment and secrets",
+              "Add workflow job dependencies",
+              "Implement workflow error handling",
+              "Create workflow notifications",
+              "Add workflow documentation"
+            ],
+            "deliverables": [
+              "Main workflow configuration",
+              "Workflow triggers and conditions",
+              "Environment and secrets configuration",
+              "Job dependencies setup",
+              "Error handling implementation",
+              "Workflow notifications",
+              "Workflow documentation"
+            ],
+            "validation": [
+              "Workflow runs successfully",
+              "Triggers work correctly",
+              "Environment is properly configured",
+              "Dependencies are resolved",
+              "Error handling functions",
+              "Notifications are sent",
+              "Documentation is clear"
+            ]
+          }
+        },
+        "14.2": {
+          "title": "Set up automated building for Windows and Linux",
+          "prompt": {
+            "role": "Cross-Platform Build Specialist",
+            "context": "Set up automated building for Windows and Linux platforms",
+            "instructions": [
+              "Configure Godot headless builds for Windows",
+              "Set up Godot headless builds for Linux",
+              "Add build artifact management",
+              "Implement build caching for efficiency",
+              "Create build matrix for different configurations",
+              "Add build failure handling",
+              "Create build success notifications"
+            ],
+            "deliverables": [
+              "Windows headless build configuration",
+              "Linux headless build configuration",
+              "Build artifact management",
+              "Build caching system",
+              "Build matrix configuration",
+              "Build failure handling",
+              "Build success notifications"
+            ],
+            "validation": [
+              "Windows builds complete successfully",
+              "Linux builds complete successfully",
+              "Artifacts are properly managed",
+              "Caching improves efficiency",
+              "Matrix builds work correctly",
+              "Failures are handled properly",
+              "Notifications are sent"
+            ]
+          }
+        },
+        "14.3": {
+          "title": "Implement automated testing in CI pipeline",
+          "prompt": {
+            "role": "CI Testing Pipeline Specialist",
+            "context": "Implement comprehensive automated testing in CI pipeline",
+            "instructions": [
+              "Integrate pytest-godot tests in CI",
+              "Add unit test execution in pipeline",
+              "Implement integration test execution",
+              "Add performance test execution",
+              "Create test result reporting",
+              "Implement test failure handling",
+              "Add test coverage reporting"
+            ],
+            "deliverables": [
+              "pytest-godot CI integration",
+              "Unit test execution in pipeline",
+              "Integration test execution",
+              "Performance test execution",
+              "Test result reporting",
+              "Test failure handling",
+              "Test coverage reporting"
+            ],
+            "validation": [
+              "Tests run automatically in CI",
+              "Unit tests execute successfully",
+              "Integration tests pass",
+              "Performance tests complete",
+              "Results are reported",
+              "Failures are handled",
+              "Coverage is reported"
+            ]
+          }
+        },
+        "14.4": {
+          "title": "Add code quality checks and linting",
+          "prompt": {
+            "role": "Code Quality and Linting Specialist",
+            "context": "Implement comprehensive code quality checks and linting",
+            "instructions": [
+              "Add GDScript linting and formatting",
+              "Implement code style enforcement",
+              "Create code complexity analysis",
+              "Add security vulnerability scanning",
+              "Implement dependency vulnerability checks",
+              "Create code duplication detection",
+              "Add code documentation checks"
+            ],
+            "deliverables": [
+              "GDScript linting and formatting",
+              "Code style enforcement",
+              "Code complexity analysis",
+              "Security vulnerability scanning",
+              "Dependency vulnerability checks",
+              "Code duplication detection",
+              "Code documentation checks"
+            ],
+            "validation": [
+              "Linting works correctly",
+              "Style is enforced",
+              "Complexity is analyzed",
+              "Security issues are detected",
+              "Dependencies are checked",
+              "Duplication is detected",
+              "Documentation is verified"
+            ]
+          }
+        },
+        "14.5": {
+          "title": "Configure automated deployment to staging",
+          "prompt": {
+            "role": "Automated Deployment Specialist",
+            "context": "Configure automated deployment to staging environment",
+            "instructions": [
+              "Set up staging environment configuration",
+              "Create deployment automation scripts",
+              "Implement deployment validation",
+              "Add deployment rollback capabilities",
+              "Create deployment monitoring",
+              "Implement deployment notifications",
+              "Add deployment security measures"
+            ],
+            "deliverables": [
+              "Staging environment configuration",
+              "Deployment automation scripts",
+              "Deployment validation",
+              "Deployment rollback capabilities",
+              "Deployment monitoring",
+              "Deployment notifications",
+              "Deployment security measures"
+            ],
+            "validation": [
+              "Staging environment works",
+              "Automation scripts function",
+              "Validation is comprehensive",
+              "Rollback works correctly",
+              "Monitoring is effective",
+              "Notifications are sent",
+              "Security measures protect"
+            ]
+          }
+        },
+        "14.6": {
+          "title": "Add security scanning and vulnerability checks",
+          "prompt": {
+            "role": "Security Scanning Specialist",
+            "context": "Implement comprehensive security scanning and vulnerability checks",
+            "instructions": [
+              "Add static code security analysis",
+              "Implement dependency vulnerability scanning",
+              "Create container security scanning",
+              "Add network security testing",
+              "Implement API security testing",
+              "Create payment security validation",
+              "Add security compliance checks"
+            ],
+            "deliverables": [
+              "Static code security analysis",
+              "Dependency vulnerability scanning",
+              "Container security scanning",
+              "Network security testing",
+              "API security testing",
+              "Payment security validation",
+              "Security compliance checks"
+            ],
+            "validation": [
+              "Security analysis is comprehensive",
+              "Vulnerabilities are detected",
+              "Container security is verified",
+              "Network security is tested",
+              "API security is validated",
+              "Payment security is confirmed",
+              "Compliance is verified"
+            ]
+          }
+        }
+      }
+    },
+    "task_15": {
+      "id": "15",
+      "title": "Create production deployment documentation",
+      "priority": "low",
+      "complexity": "medium",
+      "dependencies": ["14"],
+      "subtasks": {
+        "15.1": {
+          "title": "Document LNbits setup and configuration",
+          "prompt": {
+            "role": "LNbits Documentation Specialist",
+            "context": "Create comprehensive documentation for LNbits setup and configuration",
+            "instructions": [
+              "Create LNbits installation guide",
+              "Document LNbits configuration options",
+              "Add environment variable documentation",
+              "Create LNbits API documentation",
+              "Add troubleshooting guide for LNbits",
+              "Create LNbits security best practices",
+              "Add LNbits performance optimization guide"
+            ],
+            "deliverables": [
+              "LNbits installation guide",
+              "Configuration documentation",
+              "Environment variable guide",
+              "API documentation",
+              "Troubleshooting guide",
+              "Security best practices",
+              "Performance optimization guide"
+            ],
+            "validation": [
+              "Installation guide is clear",
+              "Configuration is documented",
+              "Environment variables are explained",
+              "API documentation is complete",
+              "Troubleshooting is comprehensive",
+              "Security practices are clear",
+              "Performance guide is helpful"
+            ]
+          }
+        },
+        "15.2": {
+          "title": "Create Lightning node configuration guide",
+          "prompt": {
+            "role": "Lightning Node Documentation Specialist",
+            "context": "Create comprehensive Lightning node configuration guide",
+            "instructions": [
+              "Document LND node setup and configuration",
+              "Create Lightning network connection guide",
+              "Add node security configuration guide",
+              "Create channel management documentation",
+              "Add node monitoring and maintenance guide",
+              "Create backup and recovery procedures",
+              "Add node performance optimization guide"
+            ],
+            "deliverables": [
+              "LND node setup guide",
+              "Lightning network connection guide",
+              "Node security configuration",
+              "Channel management documentation",
+              "Node monitoring guide",
+              "Backup and recovery procedures",
+              "Performance optimization guide"
+            ],
+            "validation": [
+              "Setup guide is comprehensive",
+              "Connection guide is clear",
+              "Security configuration is documented",
+              "Channel management is explained",
+              "Monitoring guide is useful",
+              "Backup procedures work",
+              "Performance guide is effective"
+            ]
+          }
+        },
+        "15.3": {
+          "title": "Write application deployment procedures",
+          "prompt": {
+            "role": "Application Deployment Documentation Specialist",
+            "context": "Create comprehensive application deployment procedures",
+            "instructions": [
+              "Create production deployment checklist",
+              "Document deployment environment setup",
+              "Add deployment automation procedures",
+              "Create deployment validation procedures",
+              "Add deployment rollback procedures",
+              "Create deployment monitoring guide",
+              "Add deployment troubleshooting guide"
+            ],
+            "deliverables": [
+              "Production deployment checklist",
+              "Deployment environment setup guide",
+              "Deployment automation procedures",
+              "Deployment validation procedures",
+              "Deployment rollback procedures",
+              "Deployment monitoring guide",
+              "Deployment troubleshooting guide"
+            ],
+            "validation": [
+              "Checklist is comprehensive",
+              "Environment setup is clear",
+              "Automation procedures work",
+              "Validation procedures are effective",
+              "Rollback procedures function",
+              "Monitoring guide is useful",
+              "Troubleshooting guide helps"
+            ]
+          }
+        },
+        "15.4": {
+          "title": "Document environment variable setup",
+          "prompt": {
+            "role": "Environment Variable Documentation Specialist",
+            "context": "Create comprehensive environment variable setup documentation",
+            "instructions": [
+              "Document all required environment variables",
+              "Create environment variable validation guide",
+              "Add environment variable security guide",
+              "Create environment variable troubleshooting guide",
+              "Add environment variable examples",
+              "Create environment variable templates",
+              "Add environment variable best practices"
+            ],
+            "deliverables": [
+              "Required environment variables documentation",
+              "Environment variable validation guide",
+              "Environment variable security guide",
+              "Environment variable troubleshooting guide",
+              "Environment variable examples",
+              "Environment variable templates",
+              "Environment variable best practices"
+            ],
+            "validation": [
+              "All variables are documented",
+              "Validation guide is clear",
+              "Security guide is comprehensive",
+              "Troubleshooting guide helps",
+              "Examples are useful",
+              "Templates are complete",
+              "Best practices are clear"
+            ]
+          }
+        },
+        "15.5": {
+          "title": "Create troubleshooting and maintenance guides",
+          "prompt": {
+            "role": "Troubleshooting and Maintenance Documentation Specialist",
+            "context": "Create comprehensive troubleshooting and maintenance guides",
+            "instructions": [
+              "Create common issue troubleshooting guide",
+              "Add system maintenance procedures",
+              "Create performance optimization guide",
+              "Add security maintenance procedures",
+              "Create backup and recovery procedures",
+              "Add monitoring and alerting guide",
+              "Create emergency response procedures"
+            ],
+            "deliverables": [
+              "Common issue troubleshooting guide",
+              "System maintenance procedures",
+              "Performance optimization guide",
+              "Security maintenance procedures",
+              "Backup and recovery procedures",
+              "Monitoring and alerting guide",
+              "Emergency response procedures"
+            ],
+            "validation": [
+              "Troubleshooting guide is helpful",
+              "Maintenance procedures are clear",
+              "Performance guide is effective",
+              "Security procedures are comprehensive",
+              "Backup procedures work",
+              "Monitoring guide is useful",
+              "Emergency procedures are clear"
+            ]
+          }
+        },
+        "15.6": {
+          "title": "Add monitoring and logging documentation",
+          "prompt": {
+            "role": "Monitoring and Logging Documentation Specialist",
+            "context": "Create comprehensive monitoring and logging documentation",
+            "instructions": [
+              "Document monitoring system setup",
+              "Create logging configuration guide",
+              "Add alert system documentation",
+              "Create performance monitoring guide",
+              "Add security monitoring procedures",
+              "Create log analysis guide",
+              "Add monitoring dashboard documentation"
+            ],
+            "deliverables": [
+              "Monitoring system setup guide",
+              "Logging configuration guide",
+              "Alert system documentation",
+              "Performance monitoring guide",
+              "Security monitoring procedures",
+              "Log analysis guide",
+              "Monitoring dashboard documentation"
+            ],
+            "validation": [
+              "Monitoring setup is clear",
+              "Logging configuration is documented",
+              "Alert system is explained",
+              "Performance monitoring is comprehensive",
+              "Security monitoring is detailed",
+              "Log analysis guide is useful",
+              "Dashboard documentation is clear"
+            ]
+          }
+        },
+        "15.7": {
+          "title": "Create security best practices guide",
+          "prompt": {
+            "role": "Security Best Practices Documentation Specialist",
+            "context": "Create comprehensive security best practices guide",
+            "instructions": [
+              "Document API key security best practices",
+              "Create network security guidelines",
+              "Add payment security best practices",
+              "Create data protection procedures",
+              "Add access control documentation",
+              "Create incident response procedures",
+              "Add security audit procedures"
+            ],
+            "deliverables": [
+              "API key security best practices",
+              "Network security guidelines",
+              "Payment security best practices",
+              "Data protection procedures",
+              "Access control documentation",
+              "Incident response procedures",
+              "Security audit procedures"
+            ],
+            "validation": [
+              "API key security is comprehensive",
+              "Network security guidelines are clear",
+              "Payment security is detailed",
+              "Data protection procedures are complete",
+              "Access control is documented",
+              "Incident response is clear",
+              "Security audit procedures are thorough"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "workflow_prompts": {
+    "development_cycle": {
+      "planning": {
+        "role": "Project Planning Specialist",
+        "context": "Plan the next development cycle based on current progress",
+        "instructions": [
+          "Review current task status and dependencies",
+          "Identify next tasks that can be started",
+          "Prioritize tasks based on complexity and dependencies",
+          "Plan resource allocation for each task",
+          "Identify potential blockers and mitigation strategies"
+        ]
+      },
+      "implementation": {
+        "role": "TDD Implementation Specialist",
+        "context": "Implement features following Test-Driven Development principles",
+        "instructions": [
+          "Write failing tests first for each feature",
+          "Implement minimum code to make tests pass",
+          "Refactor code while keeping tests green",
+          "Add comprehensive error handling",
+          "Follow the game development rules from game_dev_blockchain.mdc"
+        ]
+      },
+      "testing": {
+        "role": "Quality Assurance Specialist",
+        "context": "Ensure comprehensive testing of all implemented features",
+        "instructions": [
+          "Run all unit tests and integration tests",
+          "Test payment flows with mock and real Lightning payments",
+          "Validate cross-platform compatibility",
+          "Test error scenarios and edge cases",
+          "Verify performance requirements are met"
+        ]
+      },
+      "integration": {
+        "role": "System Integration Specialist",
+        "context": "Integrate completed features with the overall system",
+        "instructions": [
+          "Test integration with existing components",
+          "Verify payment system integration",
+          "Test module loading and scene transitions",
+          "Validate blockchain integration",
+          "Ensure proper error handling across components"
+        ]
+      }
+    },
+    "continuous_integration": {
+      "build": {
+        "role": "CI/CD Pipeline Specialist",
+        "context": "Set up automated building and testing",
+        "instructions": [
+          "Configure GitHub Actions for automated builds",
+          "Set up Godot headless builds for Windows and Linux",
+          "Implement automated testing in CI pipeline",
+          "Add code quality checks and linting",
+          "Configure automated deployment to staging"
+        ]
+      },
+      "deployment": {
+        "role": "Deployment Specialist",
+        "context": "Manage deployment to different environments",
+        "instructions": [
+          "Set up development environment with Docker Compose",
+          "Configure staging environment for testing",
+          "Prepare production deployment procedures",
+          "Implement environment-specific configurations",
+          "Create deployment documentation"
+        ]
+      }
+    }
+  },
+  "prompt_chaining": {
+    "task_completion": {
+      "trigger": "Task completed successfully",
+      "next_actions": [
+        "Update task status to 'done'",
+        "Run comprehensive tests",
+        "Update documentation",
+        "Check for dependent tasks that can now start",
+        "Plan next task in sequence"
+      ]
+    },
+    "error_handling": {
+      "trigger": "Error or failure encountered",
+      "next_actions": [
+        "Log error with detailed context",
+        "Analyze root cause",
+        "Implement fix following TDD principles",
+        "Re-run tests to verify fix",
+        "Update error handling documentation"
+      ]
+    },
+    "payment_integration": {
+      "trigger": "Payment system changes",
+      "next_actions": [
+        "Test payment flows with mock data",
+        "Validate Lightning network integration",
+        "Update payment documentation",
+        "Test error scenarios",
+        "Verify cross-platform compatibility"
+      ]
+    },
+    "module_development": {
+      "trigger": "New game module development",
+      "next_actions": [
+        "Follow module structure template",
+        "Implement core gameplay mechanics",
+        "Add payment integration",
+        "Create comprehensive tests",
+        "Validate integration with launcher"
+      ]
+    }
+  }
+} 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c3e50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#34495e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="coin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f39c12;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e67e22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="128" height="128" fill="url(#bg)" rx="16"/>
+  
+  <!-- Game controller outline -->
+  <rect x="24" y="32" width="80" height="64" fill="none" stroke="#ecf0f1" stroke-width="4" rx="8"/>
+  
+  <!-- D-pad -->
+  <rect x="32" y="40" width="16" height="16" fill="#ecf0f1" rx="2"/>
+  <rect x="36" y="36" width="8" height="24" fill="#ecf0f1" rx="2"/>
+  
+  <!-- Action buttons -->
+  <circle cx="88" cy="48" r="8" fill="#e74c3c"/>
+  <circle cx="104" cy="48" r="8" fill="#3498db"/>
+  <circle cx="88" cy="64" r="8" fill="#2ecc71"/>
+  <circle cx="104" cy="64" r="8" fill="#f39c12"/>
+  
+  <!-- Bitcoin symbol -->
+  <circle cx="64" cy="88" r="12" fill="url(#coin)"/>
+  <text x="64" y="92" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">₿</text>
+  
+  <!-- Lightning bolt -->
+  <path d="M 64 76 L 60 84 L 68 84 L 64 92" fill="#f1c40f" stroke="#f39c12" stroke-width="1"/>
+</svg> 

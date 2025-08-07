@@ -1,0 +1,196 @@
+[gd_scene load_steps=4 format=3 uid="uid://tekken_main"]
+
+[ext_resource type="Script" path="res://modules/tekken/GameManager.gd" id="1_game_manager"]
+[ext_resource type="Script" path="res://modules/tekken/Player.gd" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(32, 32)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_game_manager")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = true
+position = Vector2(576, 324)
+
+[node name="Arena" type="Node2D" parent="."]
+
+[node name="Background" type="StaticBody2D" parent="Arena"]
+position = Vector2(576, 324)
+
+[node name="Sprite2D" type="Sprite2D" parent="Arena/Background"]
+modulate = Color(0.2, 0.2, 0.4, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/Background"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(400, 324)
+script = ExtResource("2_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+modulate = Color(0.2, 0.8, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Opponent" type="CharacterBody2D" parent="."]
+position = Vector2(750, 324)
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponent"]
+modulate = Color(1, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Opponent"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="CharacterSelection" type="CanvasLayer" parent="."]
+
+[node name="SelectionPanel" type="Panel" parent="CharacterSelection"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+visible = true
+
+[node name="Title" type="Label" parent="CharacterSelection/SelectionPanel"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 60.0
+text = "Select Character"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="Character1" type="Button" parent="CharacterSelection/SelectionPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -30.0
+offset_right = -50.0
+offset_bottom = 30.0
+text = "Kazuya"
+
+[node name="Character2" type="Button" parent="CharacterSelection/SelectionPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 70.0
+offset_bottom = 30.0
+text = "Paul"
+
+[node name="Character3" type="Button" parent="CharacterSelection/SelectionPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 90.0
+offset_top = -30.0
+offset_right = 190.0
+offset_bottom = 30.0
+text = "King"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HealthBars" type="Node2D" parent="UI"]
+
+[node name="PlayerHealth" type="ProgressBar" parent="UI/HealthBars"]
+anchors_preset = 1
+anchor_left = 1.0
+offset_left = -300.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+value = 100.0
+
+[node name="Label" type="Label" parent="UI/HealthBars/PlayerHealth"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Player"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="OpponentHealth" type="ProgressBar" parent="UI/HealthBars"]
+anchors_preset = 1
+anchor_left = 1.0
+offset_left = -300.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = 90.0
+value = 100.0
+
+[node name="Label" type="Label" parent="UI/HealthBars/OpponentHealth"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Opponent"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="RoundInfo" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 20.0
+offset_right = 50.0
+offset_bottom = 60.0
+text = "Round 1"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="Score" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+offset_left = -200.0
+offset_top = 100.0
+offset_right = -20.0
+offset_bottom = 140.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_1")
+
+[node name="GameOver" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_2")
+visible = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 24
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font_size = 48
+font_color = Color(1, 0, 0, 1) 

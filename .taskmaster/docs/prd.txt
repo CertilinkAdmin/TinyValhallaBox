@@ -1,0 +1,210 @@
+# Multi-Retro Engine: Bitcoin Lightning-Powered Game Launcher
+## Product Requirements Document
+
+### Overview
+Multi-Retro Engine is a desktop game launcher (Windows + Linux) built on Godot 4.3 that combines five classic-inspired game modules with Bitcoin Lightning micro-payments. The platform demonstrates seamless game-style switching in a single engine while implementing real BTC "pay-to-play" mechanics with on-chain/Lightning receipts and asset-hash anchoring via Ordinals/Taproot Assets.
+
+**Problem Solved**: Creates a unified gaming platform that proves Bitcoin Lightning can power micro-transactions for gaming while preserving the retro gaming experience.
+
+**Target Users**: Bitcoin enthusiasts, retro gamers, developers interested in Lightning integration, and users who want to experience classic gaming with modern payment technology.
+
+**Value Proposition**: Demonstrates practical Bitcoin Lightning use cases in gaming while providing an authentic retro gaming experience with blockchain-backed ownership proofs.
+
+### Core Features
+
+#### 1. Multi-Game Launcher Interface
+- **What it does**: Provides a unified interface to select and launch five different game modules
+- **Why important**: Creates a cohesive user experience across multiple game genres
+- **How it works**: Grid-based UI showing game cards with payment integration
+
+#### 2. Bitcoin Lightning Payment Gateway
+- **What it does**: Handles micro-payments (100 sats) for each game access
+- **Why important**: Proves real Bitcoin Lightning integration for gaming
+- **How it works**: LNbits integration with WebSocket callbacks for payment confirmation
+
+#### 3. Five Game Modules
+- **Zelda**: Top-down action-RPG with exploration and combat mechanics
+- **Mario**: Side-scrolling platformer with jumping and power-ups
+- **Paperboy**: Isometric delivery runner with obstacle avoidance
+- **Contra**: Run-and-gun shooter with scrolling levels
+- **Tekken**: 2½-D fighter using Castagne plugin for fighting mechanics
+
+#### 4. Asset Ownership System
+- **What it does**: Anchors game assets to Bitcoin via Ordinals/Taproot Assets
+- **Why important**: Provides verifiable ownership of digital assets
+- **How it works**: Inscribes asset hashes to Bitcoin blockchain for proof of ownership
+
+#### 5. Self-Hosted Infrastructure
+- **What it does**: Runs LNbits stack with LND for Lightning payments
+- **Why important**: Ensures payment processing independence and security
+- **How it works**: Docker Compose setup with PostgreSQL and Lightning Network node
+
+### User Experience
+
+#### User Personas
+1. **Bitcoin Enthusiast**: Wants to experience Lightning payments in gaming
+2. **Retro Gamer**: Seeks authentic classic gaming experience
+3. **Developer**: Interested in Lightning integration patterns
+4. **Casual User**: Curious about Bitcoin-powered applications
+
+#### Key User Flows
+1. **Game Selection**: User browses game grid, selects desired game
+2. **Payment Process**: Lightning invoice generated, QR code displayed
+3. **Payment Confirmation**: WebSocket callback unlocks game access
+4. **Game Launch**: Seamless transition to selected game module
+5. **Asset Ownership**: Optional Ordinals inscription for game assets
+
+#### UI/UX Considerations
+- Retro-styled interface matching classic gaming aesthetics
+- Clear payment status indicators
+- Responsive game selection grid
+- Intuitive payment flow with QR code display
+- Smooth transitions between launcher and games
+
+### Technical Architecture
+
+#### System Components
+- **Godot 4.3 Engine**: Core game engine with modular architecture
+- **LNbits Integration**: REST API + WebSocket for payment processing
+- **Castagne Plugin**: Fighting game framework for Tekken module
+- **Docker Infrastructure**: LNbits + LND + PostgreSQL stack
+- **Asset Management**: Ordinals/Taproot Assets for ownership proofs
+
+#### Data Models
+- **Player**: UUID, handle, payment history
+- **Game Module**: ID, title, satoshi price, asset references
+- **Payment**: Invoice details, settlement status, blockchain proof
+- **Asset Ownership**: Player-game associations with blockchain anchors
+
+#### APIs and Integrations
+- **LNbits REST API**: Invoice creation and payment status
+- **LNbits WebSocket**: Real-time payment settlement callbacks
+- **Bitcoin Network**: Ordinals inscriptions and Taproot Assets
+- **Godot HTTP**: REST client for Lightning integration
+
+#### Infrastructure Requirements
+- **Development**: Docker Compose for local LNbits stack
+- **Production**: Self-hosted Lightning node with LNbits
+- **CI/CD**: GitHub Actions with Godot headless builds
+- **Testing**: pytest-godot for automated testing
+
+### Development Roadmap
+
+#### Phase 1: Foundation (MVP)
+- Set up Godot 4.3 project structure with modular architecture
+- Implement LNbits client with REST API integration
+- Create basic launcher UI with game selection grid
+- Build payment gateway with QR code generation
+- Implement WebSocket callback system for payment confirmation
+- Set up Docker Compose for local LNbits development environment
+
+#### Phase 2: Core Game Modules
+- **Zelda Module**: Top-down movement, basic combat, simple level
+- **Mario Module**: Side-scrolling physics, jumping mechanics, basic enemies
+- **Paperboy Module**: Isometric movement, delivery mechanics, obstacles
+- **Contra Module**: Scrolling shooter with basic enemy AI
+- **Tekken Module**: Castagne integration with basic fighting mechanics
+
+#### Phase 3: Payment Integration
+- Complete Lightning payment flow with proper error handling
+- Implement payment history and receipt generation
+- Add payment status indicators in launcher UI
+- Create payment analytics and logging system
+- Test payment flows across different Lightning implementations
+
+#### Phase 4: Asset Ownership
+- Implement Ordinals inscription system for game assets
+- Create Taproot Assets integration for ownership proofs
+- Build asset verification and display system
+- Add ownership transfer capabilities
+- Implement asset marketplace concepts
+
+#### Phase 5: Production Readiness
+- Comprehensive testing suite with pytest-godot
+- GitHub Actions CI/CD pipeline
+- Production deployment documentation
+- Security audit and penetration testing
+- Performance optimization and monitoring
+
+#### Phase 6: Advanced Features
+- Multi-player capabilities across Lightning network
+- Advanced game mechanics and levels
+- Community features and leaderboards
+- Mobile companion app for payment management
+- Cross-platform asset synchronization
+
+### Logical Dependency Chain
+
+#### Foundation First (Phase 1)
+1. **Godot Project Setup**: Core engine configuration and project structure
+2. **LNbits Integration**: Payment infrastructure before any games
+3. **Launcher UI**: Basic interface for game selection
+4. **Payment Gateway**: Core payment processing logic
+5. **Docker Infrastructure**: Local development environment
+
+#### Quick Win - Visible Frontend (Phase 2)
+1. **Mario Module**: Most recognizable, good for demos
+2. **Basic Payment Flow**: End-to-end payment demonstration
+3. **Launcher Polish**: Professional-looking game selection
+4. **Error Handling**: Robust payment failure scenarios
+
+#### Building Upon Foundation (Phase 3-4)
+1. **Additional Game Modules**: Expand game library
+2. **Payment Analytics**: Track usage and payment patterns
+3. **Asset Ownership**: Blockchain integration
+4. **Advanced Features**: Multi-player and community features
+
+#### Atomic Feature Development
+- Each game module is self-contained and independently testable
+- Payment system works independently of specific games
+- Asset ownership can be added incrementally
+- Infrastructure components are modular and replaceable
+
+### Risks and Mitigations
+
+#### Technical Challenges
+- **Risk**: Lightning Network complexity and payment failures
+- **Mitigation**: Comprehensive error handling and fallback mechanisms
+
+- **Risk**: Godot 4.3 compatibility issues with plugins
+- **Mitigation**: Thorough testing and plugin version management
+
+- **Risk**: Ordinals/Taproot Assets integration complexity
+- **Mitigation**: Start with simple implementations and iterate
+
+#### MVP Scope Management
+- **Risk**: Feature creep extending development timeline
+- **Mitigation**: Strict MVP definition with clear success criteria
+
+- **Risk**: Over-engineering the payment system
+- **Mitigation**: Start with basic LNbits integration, enhance later
+
+#### Resource Constraints
+- **Risk**: Limited Bitcoin Lightning expertise
+- **Mitigation**: Focus on proven LNbits integration patterns
+
+- **Risk**: Game development complexity across multiple genres
+- **Mitigation**: Start with simple game mechanics, expand gradually
+
+### Appendix
+
+#### Research Findings
+- LNbits provides stable Lightning payment infrastructure
+- Godot 4.3 supports robust plugin system for payment integration
+- Castagne plugin offers mature fighting game framework
+- Docker Compose simplifies Lightning node deployment
+
+#### Technical Specifications
+- **Godot Version**: 4.3.x with MIT license
+- **Lightning**: LNbits with LND backend
+- **Database**: PostgreSQL for payment tracking
+- **Deployment**: Docker Compose for development, self-hosted for production
+- **Testing**: pytest-godot for automated testing
+- **CI/CD**: GitHub Actions with Godot headless builds
+
+#### Success Metrics
+- Successful Lightning payment processing
+- Seamless game module switching
+- Asset ownership verification on Bitcoin blockchain
+- Cross-platform compatibility (Windows/Linux)
+- Developer-friendly codebase for future enhancements 

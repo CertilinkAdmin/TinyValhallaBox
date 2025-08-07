@@ -1,0 +1,17 @@
+# Task ID: 10
+# Title: Implement Tekken module - 2½-D fighter with Castagne plugin
+# Status: pending
+# Dependencies: 9 (Not found)
+# Priority: medium
+# Description: Create the Tekken game module using the Castagne plugin for fighting game mechanics. Include basic character selection and fighting system.
+# Details:
+Build Tekken module with:
+- Castagne plugin integration
+- Basic character selection system
+- Fighting mechanics (punches, kicks, special moves)
+- Health bars and round system
+- Simple AI opponent
+- Integration with launcher payment system
+
+# Test Strategy:
+Test fighting mechanics, Castagne integration, and character selection

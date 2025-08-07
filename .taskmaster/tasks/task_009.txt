@@ -1,0 +1,17 @@
+# Task ID: 9
+# Title: Implement Contra module - run-and-gun shooter
+# Status: pending
+# Dependencies: 8 (Not found)
+# Priority: medium
+# Description: Create the Contra game module with scrolling shooter mechanics, enemy spawning, and weapon systems. Include basic AI for enemies and bullet collision.
+# Details:
+Build Contra module with:
+- Scrolling camera and level progression
+- Weapon system with different projectiles
+- Enemy spawning and AI patterns
+- Health and lives system
+- Power-up drops and weapon upgrades
+- Integration with launcher payment system
+
+# Test Strategy:
+Test shooting mechanics, enemy AI, and scrolling level progression

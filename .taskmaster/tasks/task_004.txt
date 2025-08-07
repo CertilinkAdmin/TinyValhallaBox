@@ -1,0 +1,17 @@
+# Task ID: 4
+# Title: Build payment gateway with QR code generation
+# Status: pending
+# Dependencies: 2 (Not found), 3 (Not found)
+# Priority: high
+# Description: Implement the payment processing system that generates Lightning invoices and displays QR codes for payment. Include proper error handling and payment status tracking.
+# Details:
+Create payment gateway with:
+- Lightning invoice generation (100 sats per game)
+- QR code display for payment requests
+- Payment status tracking and updates
+- Error handling for failed payments
+- Payment history logging
+- Receipt generation capabilities
+
+# Test Strategy:
+Test end-to-end payment flow with real Lightning payments and verify QR code generation

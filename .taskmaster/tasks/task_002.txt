@@ -1,0 +1,17 @@
+# Task ID: 2
+# Title: Implement LNbits client with REST API integration
+# Status: pending
+# Dependencies: 1 (Not found)
+# Priority: high
+# Description: Create the LNbitsClient.gd class that handles Lightning payment integration. This includes REST API calls for invoice creation, WebSocket connection for payment callbacks, and proper error handling for payment failures.
+# Details:
+Implement LNbitsClient.gd with the following features:
+- REST API integration for invoice creation
+- WebSocket connection for real-time payment callbacks
+- Environment variable configuration (LNBITS_URL, LNBITS_ADMIN_KEY)
+- Signal system for payment settlement events
+- Comprehensive error handling and logging
+- QR code generation for payment requests
+
+# Test Strategy:
+Test invoice creation, WebSocket connection, and payment callback handling with local LNbits instance

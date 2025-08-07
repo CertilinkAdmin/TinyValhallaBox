@@ -1,0 +1,17 @@
+# Task ID: 14
+# Title: Set up GitHub Actions CI/CD pipeline
+# Status: pending
+# Dependencies: 13 (Not found)
+# Priority: medium
+# Description: Create GitHub Actions workflow for automated building, testing, and deployment. Include Godot headless builds for Windows and Linux platforms.
+# Details:
+Create CI/CD pipeline with:
+- Automated testing on pull requests
+- Godot headless builds for Windows/Linux
+- Docker container testing for LNbits integration
+- Automated deployment to staging environment
+- Release artifact generation
+- Security scanning and code quality checks
+
+# Test Strategy:
+Verify CI/CD pipeline runs successfully, builds are generated, and deployment works correctly

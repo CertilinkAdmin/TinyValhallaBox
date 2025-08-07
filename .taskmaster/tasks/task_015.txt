@@ -1,0 +1,17 @@
+# Task ID: 15
+# Title: Create production deployment documentation
+# Status: pending
+# Dependencies: 14 (Not found)
+# Priority: low
+# Description: Document the complete production deployment process including LNbits setup, Lightning node configuration, and application deployment procedures.
+# Details:
+Create documentation for:
+- Production LNbits and LND setup
+- Lightning node security configuration
+- Application deployment procedures
+- Monitoring and logging setup
+- Backup and recovery procedures
+- Security best practices and audit checklist
+
+# Test Strategy:
+Verify documentation is complete, accurate, and allows successful production deployment

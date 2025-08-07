@@ -1,0 +1,17 @@
+# Task ID: 13
+# Title: Create comprehensive testing suite with pytest-godot
+# Status: pending
+# Dependencies: 12 (Not found)
+# Priority: medium
+# Description: Implement automated testing for all game modules and payment systems using pytest-godot. Include unit tests, integration tests, and payment flow tests.
+# Details:
+Create testing suite with:
+- Unit tests for each game module
+- Integration tests for payment system
+- Payment flow testing with mock Lightning
+- Performance testing for game modules
+- Cross-platform compatibility tests
+- Automated test execution in CI/CD
+
+# Test Strategy:
+Verify all tests pass, coverage meets requirements, and tests run in CI/CD pipeline

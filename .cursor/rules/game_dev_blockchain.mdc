@@ -1,0 +1,232 @@
+---
+alwaysApply: true
+---
+# Game Development & Blockchain Integration Rules
+
+## CORE DEVELOPMENT PRINCIPLES
+
+### 1. Test-Driven Development (TDD) Workflow
+- **ALWAYS** write failing tests first for every new feature, module, or service
+- **NEVER** implement code without a corresponding test
+- **ALWAYS** use `pytest-godot` for automated testing
+- **ALWAYS** test both unit and integration scenarios
+- **ALWAYS** test payment flows with mock Lightning responses
+- **ALWAYS** test WebSocket connections and disconnections
+- **ALWAYS** test scene transitions and module loading
+
+### 2. Godot 4.3 Best Practices
+- **ALWAYS** use GDScript for consistency across the project
+- **ALWAYS** extend appropriate base classes (Node, Control, CharacterBody2D)
+- **ALWAYS** use signals for loose coupling between components
+- **ALWAYS** implement proper cleanup in `_exit_tree()` methods
+- **ALWAYS** use `await` for asynchronous operations
+- **ALWAYS** validate scene paths before loading with `ResourceLoader.exists()`
+- **NEVER** hardcode resource paths - use `res://` and relative paths
+
+### 3. Lightning Payment Integration Rules
+- **ALWAYS** implement proper error handling for network failures
+- **ALWAYS** validate invoice responses before processing
+- **ALWAYS** implement WebSocket reconnection logic
+- **ALWAYS** use environment variables for LNbits configuration
+- **ALWAYS** log all payment events for debugging
+- **NEVER** store sensitive API keys in code
+- **ALWAYS** implement payment timeout handling
+- **ALWAYS** validate payment amounts and memo formats
+
+## MODULAR ARCHITECTURE RULES
+
+### 4. Module Development Standards
+- **ALWAYS** create modules in `/modules/<game_name>/` directory
+- **ALWAYS** include `Main.tscn` as the entry point for each module
+- **ALWAYS** implement consistent module interface:
+  ```gdscript
+  # Every module must have:
+  - Main.tscn (entry scene)
+  - GameManager.gd (core logic)
+  - Player.gd (player controller)
+  - Level.gd (level management)
+  - test_*.gd (test files)
+  ```
+- **ALWAYS** use dependency injection for shared services
+- **NEVER** create tight coupling between modules
+- **ALWAYS** implement proper scene transitions back to launcher
+
+### 5. Asset Management Rules
+- **ALWAYS** use the OrdinalLoader for blockchain-hosted assets
+- **ALWAYS** implement fallback assets for offline development
+- **ALWAYS** validate asset integrity after download
+- **ALWAYS** cache assets locally after first download
+- **ALWAYS** implement asset loading progress indicators
+- **NEVER** hardcode asset paths or assume local files
+
+## BLOCKCHAIN INTEGRATION RULES
+
+### 6. LNbits Client Implementation
+- **ALWAYS** implement the exact API contract from ARCHITECTURE.mdc
+- **ALWAYS** use proper HTTP status code handling
+- **ALWAYS** implement exponential backoff for failed requests
+- **ALWAYS** validate JSON responses before processing
+- **ALWAYS** emit signals for all payment state changes
+- **ALWAYS** implement proper WebSocket connection management
+
+### 7. Payment Flow Validation
+- **ALWAYS** test invoice creation with various amounts
+- **ALWAYS** test payment callback handling
+- **ALWAYS** test payment timeout scenarios
+- **ALWAYS** test network failure recovery
+- **ALWAYS** validate payment memo format: `<gameId>:<playerId>`
+- **ALWAYS** implement payment analytics logging
+
+## PERFORMANCE & OPTIMIZATION RULES
+
+### 8. Game Performance Standards
+- **ALWAYS** target 60 FPS for all game modules
+- **ALWAYS** use object pooling for frequently created/destroyed objects
+- **ALWAYS** implement proper cleanup for memory management
+- **ALWAYS** use `set_process()` and `set_physics_process()` appropriately
+- **ALWAYS** optimize asset loading with async operations
+- **NEVER** block the main thread with network operations
+
+### 9. Memory Management
+- **ALWAYS** disconnect signals in `_exit_tree()`
+- **ALWAYS** free resources in cleanup methods
+- **ALWAYS** use weak references for circular dependencies
+- **ALWAYS** implement proper scene unloading
+- **ALWAYS** monitor memory usage during development
+
+## SECURITY & ERROR HANDLING
+
+### 10. Security Best Practices
+- **ALWAYS** validate all user inputs
+- **ALWAYS** sanitize payment data before processing
+- **ALWAYS** implement proper error messages without exposing internals
+- **ALWAYS** use HTTPS for all external API calls
+- **ALWAYS** validate file paths to prevent directory traversal
+- **NEVER** log sensitive payment information
+
+### 11. Error Handling Standards
+- **ALWAYS** implement comprehensive error handling for:
+  - Network failures
+  - Payment timeouts
+  - Asset loading failures
+  - Scene loading errors
+  - WebSocket disconnections
+- **ALWAYS** provide user-friendly error messages
+- **ALWAYS** implement graceful degradation
+- **ALWAYS** log errors with sufficient context for debugging
+
+## TESTING STRATEGY
+
+### 12. Test Coverage Requirements
+- **ALWAYS** test all payment flows (success, failure, timeout)
+- **ALWAYS** test all game module loading scenarios
+- **ALWAYS** test WebSocket connection and reconnection
+- **ALWAYS** test asset loading and caching
+- **ALWAYS** test scene transitions
+- **ALWAYS** test error handling scenarios
+- **ALWAYS** test cross-platform compatibility
+
+### 13. Test Implementation Standards
+- **ALWAYS** use descriptive test names
+- **ALWAYS** test one specific behavior per test
+- **ALWAYS** use setup and teardown methods
+- **ALWAYS** mock external dependencies
+- **ALWAYS** test both positive and negative scenarios
+- **ALWAYS** implement integration tests for payment flows
+
+## DEPLOYMENT & CI/CD RULES
+
+### 14. Docker Development Environment
+- **ALWAYS** use Docker Compose for local development
+- **ALWAYS** implement health checks for all services
+- **ALWAYS** use environment variables for configuration
+- **ALWAYS** implement proper service dependencies
+- **ALWAYS** provide clear setup documentation
+
+### 15. Build and Deployment
+- **ALWAYS** use Godot headless for CI builds
+- **ALWAYS** test both Windows and Linux builds
+- **ALWAYS** implement automated testing in CI
+- **ALWAYS** validate payment integration in staging
+- **ALWAYS** implement proper versioning and release notes
+
+## DEVELOPMENT WORKFLOW
+
+### 16. Task Completion Standards
+- **ALWAYS** complete all subtasks before marking a task as done
+- **ALWAYS** implement comprehensive testing before task completion
+- **ALWAYS** update task status with detailed progress notes
+- **ALWAYS** validate against architecture requirements
+- **ALWAYS** ensure cross-platform compatibility
+- **ALWAYS** document any deviations from the architecture
+
+### 17. Code Quality Standards
+- **ALWAYS** follow GDScript style guidelines
+- **ALWAYS** use descriptive variable and function names
+- **ALWAYS** implement proper documentation
+- **ALWAYS** use type hints where appropriate
+- **ALWAYS** implement proper error handling
+- **ALWAYS** follow the established project structure
+
+## BLOCKCHAIN-SPECIFIC RULES
+
+### 18. Lightning Network Integration
+- **ALWAYS** implement proper invoice validation
+- **ALWAYS** handle payment confirmation properly
+- **ALWAYS** implement payment timeout handling
+- **ALWAYS** test with both testnet and mainnet configurations
+- **ALWAYS** implement proper error recovery for failed payments
+- **ALWAYS** validate payment amounts and memo formats
+
+### 19. Ordinals Integration
+- **ALWAYS** validate inscription data before processing
+- **ALWAYS** implement proper asset caching
+- **ALWAYS** handle asset loading failures gracefully
+- **ALWAYS** implement progress indicators for asset downloads
+- **ALWAYS** validate asset integrity after download
+- **ALWAYS** implement fallback assets for development
+
+## CRITICAL SUCCESS FACTORS
+
+### 20. MVP Delivery Requirements
+- **ALWAYS** prioritize core functionality over features
+- **ALWAYS** ensure payment flow works end-to-end
+- **ALWAYS** validate all five game modules load correctly
+- **ALWAYS** test cross-platform compatibility
+- **ALWAYS** implement proper error handling
+- **ALWAYS** ensure <500ms latency for payment processing
+- **ALWAYS** validate WebSocket connection stability
+
+### 21. Quality Assurance
+- **ALWAYS** test on both Windows and Linux
+- **ALWAYS** validate payment flows with real Lightning wallets
+- **ALWAYS** test asset loading from Ordinals
+- **ALWAYS** validate scene transitions and module loading
+- **ALWAYS** implement comprehensive error handling
+- **ALWAYS** ensure proper cleanup and memory management
+
+## EMERGENCY PROCEDURES
+
+### 22. Critical Issue Resolution
+- **ALWAYS** implement graceful degradation for payment failures
+- **ALWAYS** provide offline mode for development
+- **ALWAYS** implement proper error recovery mechanisms
+- **ALWAYS** log all critical errors with sufficient context
+- **ALWAYS** implement health checks for all services
+- **ALWAYS** provide clear troubleshooting documentation
+
+### 23. Performance Monitoring
+- **ALWAYS** monitor frame rates during development
+- **ALWAYS** track memory usage patterns
+- **ALWAYS** monitor network request performance
+- **ALWAYS** implement performance logging for payment flows
+- **ALWAYS** validate asset loading performance
+- **ALWAYS** monitor WebSocket connection stability
+
+---
+
+**Remember**: This is a blockchain-integrated game development project. Every line of code must be production-ready, every payment must be secure, and every game module must be thoroughly tested. The success of this project depends on the reliability of both the game engine and the blockchain integration.
+description:
+globs:
+alwaysApply: false
+---

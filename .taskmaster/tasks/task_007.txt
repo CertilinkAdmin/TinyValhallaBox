@@ -1,0 +1,17 @@
+# Task ID: 7
+# Title: Implement Zelda module - top-down action-RPG
+# Status: pending
+# Dependencies: 6 (Not found)
+# Priority: medium
+# Description: Create the Zelda game module with top-down movement, basic combat mechanics, and exploration elements. Include simple level design and enemy interactions.
+# Details:
+Build Zelda module with:
+- Top-down camera and movement system
+- Basic combat mechanics (sword, projectiles)
+- Enemy AI and health systems
+- Exploration and item collection
+- Simple level design with obstacles
+- Integration with launcher payment system
+
+# Test Strategy:
+Test movement, combat, and exploration mechanics with proper integration to launcher

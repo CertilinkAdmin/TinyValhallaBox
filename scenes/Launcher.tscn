@@ -1,0 +1,234 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqxvhqxqxqxqx"]
+
+[ext_resource type="Script" path="res://scripts/Launcher.gd" id="1_launcher"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font_size = 48
+font_color = Color(1, 0.8, 0.2, 1)
+outline_size = 2
+outline_color = Color(0.2, 0.1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2"]
+font_size = 16
+font_color = Color(0.9, 0.9, 0.9, 1)
+
+[node name="Launcher" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_launcher")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0784314, 0.0784314, 0.0784314, 1)
+
+[node name="BackgroundPattern" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.1, 0.1, 0.3)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 100.0
+text = "BTC HACKATHON
+Multi-Retro Engine"
+label_settings = SubResource("LabelSettings_1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 100.0
+offset_right = 200.0
+offset_bottom = 130.0
+text = "Lightning-Powered Gaming"
+label_settings = SubResource("LabelSettings_2")
+horizontal_alignment = 1
+
+[node name="GameGrid" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -150.0
+offset_right = 400.0
+offset_bottom = 150.0
+columns = 3
+
+[node name="MarioCard" type="PanelContainer" parent="GameGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameGrid/MarioCard"]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="GameGrid/MarioCard/VBoxContainer"]
+layout_mode = 2
+text = "MARIO"
+horizontal_alignment = 1
+
+[node name="GameDescription" type="Label" parent="GameGrid/MarioCard/VBoxContainer"]
+layout_mode = 2
+text = "Side-scrolling Platformer"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameGrid/MarioCard/VBoxContainer"]
+layout_mode = 2
+text = "PLAY (100 sats)"
+
+[node name="ZeldaCard" type="PanelContainer" parent="GameGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameGrid/ZeldaCard"]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="GameGrid/ZeldaCard/VBoxContainer"]
+layout_mode = 2
+text = "ZELDA"
+horizontal_alignment = 1
+
+[node name="GameDescription" type="Label" parent="GameGrid/ZeldaCard/VBoxContainer"]
+layout_mode = 2
+text = "Top-down Action-RPG"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameGrid/ZeldaCard/VBoxContainer"]
+layout_mode = 2
+text = "PLAY (100 sats)"
+
+[node name="PaperboyCard" type="PanelContainer" parent="GameGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameGrid/PaperboyCard"]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="GameGrid/PaperboyCard/VBoxContainer"]
+layout_mode = 2
+text = "PAPERBOY"
+horizontal_alignment = 1
+
+[node name="GameDescription" type="Label" parent="GameGrid/PaperboyCard/VBoxContainer"]
+layout_mode = 2
+text = "Isometric Delivery Runner"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameGrid/PaperboyCard/VBoxContainer"]
+layout_mode = 2
+text = "PLAY (100 sats)"
+
+[node name="ContraCard" type="PanelContainer" parent="GameGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameGrid/ContraCard"]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="GameGrid/ContraCard/VBoxContainer"]
+layout_mode = 2
+text = "CONTRA"
+horizontal_alignment = 1
+
+[node name="GameDescription" type="Label" parent="GameGrid/ContraCard/VBoxContainer"]
+layout_mode = 2
+text = "Run-and-Gun Shooter"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameGrid/ContraCard/VBoxContainer"]
+layout_mode = 2
+text = "PLAY (100 sats)"
+
+[node name="TekkenCard" type="PanelContainer" parent="GameGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameGrid/TekkenCard"]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="GameGrid/TekkenCard/VBoxContainer"]
+layout_mode = 2
+text = "TEKKEN"
+horizontal_alignment = 1
+
+[node name="GameDescription" type="Label" parent="GameGrid/TekkenCard/VBoxContainer"]
+layout_mode = 2
+text = "2½-D Fighter"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="GameGrid/TekkenCard/VBoxContainer"]
+layout_mode = 2
+text = "PLAY (100 sats)"
+
+[node name="PaymentPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = -20.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PaymentPanel"]
+layout_mode = 2
+
+[node name="PaymentStatus" type="Label" parent="PaymentPanel/VBoxContainer"]
+layout_mode = 2
+text = "Ready to play - 100 sats per game"
+horizontal_alignment = 1
+
+[node name="QRCodeDisplay" type="TextureRect" parent="PaymentPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PaymentButtons" type="HBoxContainer" parent="PaymentPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PayButton" type="Button" parent="PaymentPanel/VBoxContainer/PaymentButtons"]
+layout_mode = 2
+text = "Pay with Lightning"
+
+[node name="CancelButton" type="Button" parent="PaymentPanel/VBoxContainer/PaymentButtons"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="StatusBar" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+text = "BTC Hackathon - Lightning Gaming Platform"
+horizontal_alignment = 1 

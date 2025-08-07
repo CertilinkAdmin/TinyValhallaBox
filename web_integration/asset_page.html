@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Assets - Jobu World</title>
+    <link rel="stylesheet" href="asset_styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="site-header">
+            <h1>🎮 Bitcoin Game Assets</h1>
+            <p>Extract sprites from Ordinal collections and manage your game assets</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Asset Display Container -->
+            <div id="asset-container">
+                <!-- Assets will be loaded here by JavaScript -->
+                <div class="loading-placeholder">
+                    <div class="spinner"></div>
+                    <p>Loading your Bitcoin assets...</p>
+                </div>
+            </div>
+
+            <!-- Game Integration Section -->
+            <section class="game-integration">
+                <h3>🎮 Game Launcher Integration</h3>
+                <p>Your extracted sprites can be used as game skins in the Bitcoin Game Launcher. 
+                   Export sprites to use them in your favorite games!</p>
+                <a href="/launcher" class="game-launcher-btn">Launch Games</a>
+            </section>
+
+            <!-- Technical Details -->
+            <section class="technical-details">
+                <h3>🔧 Technical Details</h3>
+                <ul>
+                    <li><strong>Sprite Extraction:</strong> Uses OOAPI bridge to extract sprites from Ordinal inscriptions</li>
+                    <li><strong>Asset Storage:</strong> Sprites are stored locally and can be exported for game use</li>
+                    <li><strong>Lightning Integration:</strong> Powered by L402 Lightning payments for API access</li>
+                    <li><strong>Cross-Platform:</strong> Works with both web interface and Godot game launcher</li>
+                    <li><strong>Testnet Support:</strong> Full support for Bitcoin testnet development</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>Powered by Bitcoin Lightning Network and Ordinals Protocol</p>
+            <p><a href="https://jobu.world">Jobu World</a> | <a href="https://ordinals.com">Ordinals Explorer</a></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="sprite_viewer.js"></script>
+    <script src="asset_api.js"></script>
+    
+    <!-- Additional Styles for this page -->
+    <style>
+        /* Page-specific styles */
+        .sprite-extraction-section {
+            margin-top: 30px;
+        }
+        
+        .extraction-controls {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .btn-extract {
+            min-width: 120px;
+        }
+        
+        /* Enhanced sprite card styling */
+        .sprite-card {
+            position: relative;
+        }
+        
+        .sprite-card .asset-preview {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f8f9ff 100%);
+        }
+        
+        .sprite-card .asset-info h4 {
+            color: #1976d2;
+        }
+        
+        /* Status indicators */
+        .status-loading, .status-success, .status-error {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-loading::before {
+            content: "⏳";
+        }
+        
+        .status-success::before {
+            content: "✅";
+        }
+        
+        .status-error::before {
+            content: "❌";
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .extraction-controls {
+                padding: 15px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .btn-extract {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</body>
+</html> 

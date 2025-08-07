@@ -1,0 +1,17 @@
+# Task ID: 1
+# Title: Set up Godot 4.3 project structure
+# Status: done
+# Dependencies: None
+# Priority: high
+# Description: Create the main project.godot file and set up the directory structure for the multi-retro game launcher. This includes creating the modular architecture with directories for each game module (zelda, mario, paperboy, contra, tekken) and configuring basic project settings for cross-platform development (Windows + Linux).
+# Details:
+Initialize Godot 4.3 project with proper directory structure:
+- Create project.godot with appropriate settings
+- Set up /modules/ directory with subdirectories for each game
+- Configure export settings for Windows and Linux
+- Set up /bitcoin/ directory for Lightning integration
+- Create /addons/ directory for insert-coins plugin
+- Configure version control and .gitignore
+
+# Test Strategy:
+Verify project loads in Godot editor, all directories exist, and export settings are configured correctly

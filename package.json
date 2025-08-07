@@ -1,0 +1,24 @@
+{
+  "name": "btc-hackathon-mock-lnbits",
+  "version": "1.0.0",
+  "description": "Mock LNbits server for BTC Hackathon development",
+  "main": "mock_lnbits_server.js",
+  "scripts": {
+    "start": "node mock_lnbits_server.js",
+    "dev": "node mock_lnbits_server.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "keywords": [
+    "lightning",
+    "bitcoin",
+    "lnbits",
+    "mock",
+    "development"
+  ],
+  "author": "BTC Hackathon Team",
+  "license": "MIT"
+} 

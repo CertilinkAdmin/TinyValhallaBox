@@ -1,0 +1,214 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Set up Godot 4.3 project structure",
+        "description": "Create the main project.godot file and set up the directory structure for the multi-retro game launcher. This includes creating the modular architecture with directories for each game module (zelda, mario, paperboy, contra, tekken) and configuring basic project settings for cross-platform development (Windows + Linux).",
+        "details": "Initialize Godot 4.3 project with proper directory structure:\n- Create project.godot with appropriate settings\n- Set up /modules/ directory with subdirectories for each game\n- Configure export settings for Windows and Linux\n- Set up /bitcoin/ directory for Lightning integration\n- Create /addons/ directory for insert-coins plugin\n- Configure version control and .gitignore",
+        "testStrategy": "Verify project loads in Godot editor, all directories exist, and export settings are configured correctly",
+        "status": "done",
+        "priority": "high",
+        "dependencies": []
+      },
+      {
+        "id": 2,
+        "title": "Implement LNbits client with REST API integration",
+        "description": "Create the LNbitsClient.gd class that handles Lightning payment integration. This includes REST API calls for invoice creation, WebSocket connection for payment callbacks, and proper error handling for payment failures.",
+        "details": "Implement LNbitsClient.gd with the following features:\n- REST API integration for invoice creation\n- WebSocket connection for real-time payment callbacks\n- Environment variable configuration (LNBITS_URL, LNBITS_ADMIN_KEY)\n- Signal system for payment settlement events\n- Comprehensive error handling and logging\n- QR code generation for payment requests",
+        "testStrategy": "Test invoice creation, WebSocket connection, and payment callback handling with local LNbits instance",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Create basic launcher UI with game selection grid",
+        "description": "Build the main launcher interface that displays game modules in a grid layout. Include game cards with titles, descriptions, and payment integration buttons.",
+        "details": "Create Launcher.tscn with:\n- Grid-based layout for game selection\n- Game cards with titles and descriptions\n- Payment integration buttons\n- Retro-styled UI matching classic gaming aesthetics\n- Responsive design for different screen sizes\n- Clear payment status indicators",
+        "testStrategy": "Verify UI displays correctly, game cards are clickable, and payment flow is intuitive",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Build payment gateway with QR code generation",
+        "description": "Implement the payment processing system that generates Lightning invoices and displays QR codes for payment. Include proper error handling and payment status tracking.",
+        "details": "Create payment gateway with:\n- Lightning invoice generation (100 sats per game)\n- QR code display for payment requests\n- Payment status tracking and updates\n- Error handling for failed payments\n- Payment history logging\n- Receipt generation capabilities",
+        "testStrategy": "Test end-to-end payment flow with real Lightning payments and verify QR code generation",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [
+          "2",
+          "3"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Set up Docker Compose for local LNbits development environment",
+        "description": "Create Docker Compose configuration for local development with LNbits, LND, and PostgreSQL. This provides the Lightning payment infrastructure needed for development and testing.",
+        "details": "Create docker-compose.yml with:\n- LNbits service with proper environment variables\n- LND Lightning node integration\n- PostgreSQL database for payment tracking\n- Proper networking between services\n- Volume mounts for data persistence\n- Health checks and monitoring",
+        "testStrategy": "Verify Docker Compose starts successfully, LNbits is accessible, and Lightning payments work in development environment",
+        "status": "done",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Implement Mario module - side-scrolling platformer",
+        "description": "Create the Mario game module with side-scrolling physics, jumping mechanics, and basic enemies. This will be the first game module to demonstrate the payment-to-play system.",
+        "details": "Build Mario module with:\n- Side-scrolling camera and level design\n- Physics-based jumping and movement\n- Basic enemy AI and collision detection\n- Power-up system (mushrooms, fire flowers)\n- Level progression and scoring\n- Integration with launcher payment system",
+        "testStrategy": "Test gameplay mechanics, collision detection, and seamless integration with launcher after payment",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Implement Zelda module - top-down action-RPG",
+        "description": "Create the Zelda game module with top-down movement, basic combat mechanics, and exploration elements. Include simple level design and enemy interactions.",
+        "details": "Build Zelda module with:\n- Top-down camera and movement system\n- Basic combat mechanics (sword, projectiles)\n- Enemy AI and health systems\n- Exploration and item collection\n- Simple level design with obstacles\n- Integration with launcher payment system",
+        "testStrategy": "Test movement, combat, and exploration mechanics with proper integration to launcher",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "6"
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Implement Paperboy module - isometric delivery runner",
+        "description": "Create the Paperboy game module with isometric perspective, delivery mechanics, and obstacle avoidance. Focus on timing and precision gameplay.",
+        "details": "Build Paperboy module with:\n- Isometric camera and movement system\n- Delivery target system with timing\n- Obstacle avoidance mechanics\n- Scoring based on accuracy and speed\n- Multiple delivery routes\n- Integration with launcher payment system",
+        "testStrategy": "Test delivery mechanics, obstacle avoidance, and scoring system",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "7"
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Implement Contra module - run-and-gun shooter",
+        "description": "Create the Contra game module with scrolling shooter mechanics, enemy spawning, and weapon systems. Include basic AI for enemies and bullet collision.",
+        "details": "Build Contra module with:\n- Scrolling camera and level progression\n- Weapon system with different projectiles\n- Enemy spawning and AI patterns\n- Health and lives system\n- Power-up drops and weapon upgrades\n- Integration with launcher payment system",
+        "testStrategy": "Test shooting mechanics, enemy AI, and scrolling level progression",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "8"
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Implement Tekken module - 2½-D fighter with Castagne plugin",
+        "description": "Create the Tekken game module using the Castagne plugin for fighting game mechanics. Include basic character selection and fighting system.",
+        "details": "Build Tekken module with:\n- Castagne plugin integration\n- Basic character selection system\n- Fighting mechanics (punches, kicks, special moves)\n- Health bars and round system\n- Simple AI opponent\n- Integration with launcher payment system",
+        "testStrategy": "Test fighting mechanics, Castagne integration, and character selection",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "9"
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Complete Lightning payment flow with error handling",
+        "description": "Enhance the payment system with comprehensive error handling, payment analytics, and receipt generation. Test payment flows across different Lightning implementations.",
+        "details": "Enhance payment system with:\n- Comprehensive error handling for payment failures\n- Payment analytics and usage tracking\n- Receipt generation with blockchain proof\n- Payment status indicators in UI\n- Retry mechanisms for failed payments\n- Testing across different Lightning nodes",
+        "testStrategy": "Test error scenarios, payment analytics, and receipt generation with various Lightning implementations",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "4",
+          "10"
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Implement Ordinals API integration for game asset ownership",
+        "description": "Create the asset ownership system using third-party Ordinals APIs for game asset inscription and ownership tracking. This provides verifiable ownership of digital assets without running a Bitcoin full node.",
+        "details": "Build Ordinals API integration with:\n- Integration with third-party Ordinals APIs (OrdinalsBot, Gamma, etc.)\n- Asset hash generation and verification\n- Ownership tracking using blockchain data\n- Asset marketplace concepts using Lightning payments\n- Transfer capabilities through API integrations\n- Integration with existing payment system for asset purchases",
+        "testStrategy": "Test API integration, asset ownership verification, and transfer capabilities using testnet services",
+        "status": "done",
+        "priority": "low",
+        "dependencies": [
+          "11"
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Implement Sprite Extraction from Ordinal Collections",
+        "description": "Integrate OOAPI bridge functionality to extract sprites from Ordinal collections for use as game skins. This enables users to extract sprites from Ordinal inscriptions and convert them into game assets.",
+        "details": "Build sprite extraction system with:\n- OOAPI bridge integration for sprite extraction\n- Single sprite extraction from individual inscriptions\n- Collection processing for multiple sprites\n- Game skin conversion functionality\n- Local storage for extracted sprites\n- Export functionality for game use\n- Web integration with jobu.world\n- Godot integration with SpriteExtractor.gd",
+        "testStrategy": "Test sprite extraction from Ordinal inscriptions, collection processing, and game skin conversion",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "12"
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Create comprehensive testing suite with pytest-godot",
+        "description": "Implement automated testing for all game modules and payment systems using pytest-godot. Include unit tests, integration tests, and payment flow tests.",
+        "details": "Create testing suite with:\n- Unit tests for each game module\n- Integration tests for payment system\n- Payment flow testing with mock Lightning\n- Performance testing for game modules\n- Cross-platform compatibility tests\n- Automated test execution in CI/CD",
+        "testStrategy": "Verify all tests pass, coverage meets requirements, and tests run in CI/CD pipeline",
+        "status": "done",
+        "priority": "medium",
+        "dependencies": [
+          "13"
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Set up GitHub Actions CI/CD pipeline",
+        "description": "Create GitHub Actions workflow for automated building, testing, and deployment. Include Godot headless builds for Windows and Linux platforms.",
+        "details": "Create CI/CD pipeline with:\n- Automated testing on pull requests\n- Godot headless builds for Windows/Linux\n- Docker container testing for LNbits integration\n- Automated deployment to staging environment\n- Release artifact generation\n- Security scanning and code quality checks",
+        "testStrategy": "Verify CI/CD pipeline runs successfully, builds are generated, and deployment works correctly",
+        "status": "in-progress",
+        "priority": "medium",
+        "dependencies": [
+          "14"
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "Create production deployment documentation",
+        "description": "Document the complete production deployment process including LNbits setup, Lightning node configuration, and application deployment procedures.",
+        "details": "Create documentation for:\n- Production LNbits and LND setup\n- Lightning node security configuration\n- Application deployment procedures\n- Monitoring and logging setup\n- Backup and recovery procedures\n- Security best practices and audit checklist",
+        "testStrategy": "Verify documentation is complete, accurate, and allows successful production deployment",
+        "status": "pending",
+        "priority": "low",
+        "dependencies": [
+          "15"
+        ]
+      }
+    ],
+    "metadata": {
+      "version": "1.0",
+      "created": "2024-12-19",
+      "description": "Multi-Retro Engine: Bitcoin Lightning-Powered Game Launcher Development Tasks",
+      "totalTasks": 16,
+      "phases": {
+        "phase1": "Foundation (Tasks 1-5)",
+        "phase2": "Core Game Modules (Tasks 6-10)",
+        "phase3": "Payment Integration (Task 11)",
+        "phase4": "Asset Ownership & Sprite Extraction (Tasks 12-13)",
+        "phase5": "Production Readiness (Tasks 14-16)"
+      },
+      "updated": "2025-08-07T12:03:25.203Z"
+    }
+  }
+}

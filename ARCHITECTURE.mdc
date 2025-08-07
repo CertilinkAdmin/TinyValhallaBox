@@ -1,0 +1,316 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+<architectPrompt>
+
+  <!-- ─────────────────────────────────────────────
+       HIGH‑LEVEL OVERVIEW / MVP
+       ───────────────────────────────────────────── -->
+  <overview>
+    Our Minimum Viable Product (MVP) is a **desktop, multi‑game launcher** (Windows + Linux) built on **Godot 4.3** that can load five classic‑inspired modules:
+
+      •  zelda            → top‑down action‑RPG  
+      •  mario            → side‑scroll platformer  
+      •  paperboy         → isometric delivery runner  
+      •  contra           → run‑and‑gun shooter  
+      •  tekken           → 2½‑D fighter (via Castagne plug‑in)
+
+    A unified **“insert‑coin” Bitcoin Lightning micro‑payment gate** protects each module.  
+    All payments and asset‑ownership proofs run through a self‑hosted **LNbits** stack (REST + WebSocket callbacks).  
+    The MVP proves:  
+      1. Seamless game‑style switching in a single engine.  
+      2. Real BTC “pay‑to‑play” with on‑chain/Lightning receipts.  
+      3. Asset‑hash anchoring via **Ordinals/Taproot Assets** (stretch‑goal).  
+  </overview>
+
+
+  <!-- ─────────────────────────────────────────────
+       TECH STACK & DEPENDENCIES
+       ───────────────────────────────────────────── -->
+  <techStack>
+
+    <engines>
+      <godot version="4.3" licence="MIT" />
+      <castagne version="0.9.2" licence="MPL‑2.0" purpose="fighter module" />
+    </engines>
+
+    <btcIntegration>
+      <lnbits repo="https://github.com/lnbits/lnbits" deploy="Docker‑Compose" />
+      <insertCoins plugin="https://gitlab.com/aksel/insert-coins" for="Godot" />
+    </btcIntegration>
+
+    <additionalPackages>
+      <!-- System‑level -->
+      docker docker‑compose git
+
+      <!-- Godot CLI for CI -->
+      godot-headless
+
+      <!-- GDScript libs -->
+      gdquest.gdextensions.http
+
+      <!-- Testing -->
+      pytest‑godot
+    </additionalPackages>
+
+  </techStack>
+
+
+  <!-- ─────────────────────────────────────────────
+       DIRECTORY / MODULE LAYOUT
+       ───────────────────────────────────────────── -->
+  <directoryStructure><![CDATA[
+    /multi‑retro‑engine
+      ├─ /engine/                    # Godot root
+      │    ├─ project.godot
+      │    ├─ /addons/insert‑coins/  # Lightning paywall plug‑in
+      │    ├─ /modules/
+      │    │     ├─ zelda/
+      │    │     ├─ mario/
+      │    │     ├─ paperboy/
+      │    │     ├─ contra/
+      │    │     └─ tekken/          # Castagne sub‑project
+      │    └─ /bitcoin/
+      │           lnbits_client.gd   # REST & WS wrapper
+      └─ /infra/
+           docker‑compose.yml        # LNbits + Postgres + LND
+  ]]></directoryStructure>
+
+
+  <!-- ─────────────────────────────────────────────
+       INPUT / OUTPUT CONTRACTS
+       ───────────────────────────────────────────── -->
+  <contracts>
+
+    <lnbitsInvoiceRequest>
+      <!-- HTTP POST :: /api/v1/payments -->
+      Input JSON:
+        {
+          "out": false,
+          "amount": <sats:int>,                # e.g. 100
+          "memo":  "<gameId>:<playerId>",
+          "unit":  "sat"
+        }
+
+      Output JSON:
+        {
+          "payment_hash":   "…",
+          "payment_request":"lnbc1…",          # bolt11
+          "checking_id":    "…",
+          "expires_at":     1720130873         # epoch
+        }
+    </lnbitsInvoiceRequest>
+
+    <lnbitsInvoiceCallback websocket="wss://<LNbitsHost>/api/v1/ws">
+      Payload on payment‑settled:
+        {
+          "payment_hash": "…",
+          "settled":      1,
+          "preimage":     "…",
+          "amount":       100
+        }
+    </lnbitsInvoiceCallback>
+
+    <engineUnlockSignal>
+      Event:  "payment_received"
+      Data:   { "gameId": "mario", "playerId": "player‑uuid" }
+      Effect: Loader instantiates `/modules/mario/Main.tscn`
+    </engineUnlockSignal>
+
+  </contracts>
+
+
+  <!-- ─────────────────────────────────────────────
+       PSEUDOCODE‑DRIVEN INSTRUCTIONS
+       ───────────────────────────────────────────── -->
+  <pseudocode>
+
+    <initLNbitsClient language="GDScript"><![CDATA[
+      # bitcoin/lnbits_client.gd
+      class_name LNbitsClient
+      extends Node
+
+      const BASE_URL := OS.get_environment("LNBITS_URL")
+      const API_KEY  := OS.get_environment("LNBITS_ADMIN_KEY")
+
+      signal invoice_settled(checking_id)
+
+      func _ready():
+          _connect_ws()
+
+      func create_invoice(sats:int, memo:String) -> Dictionary:
+          var body := { "out": false, "amount": sats, "memo": memo, "unit": "sat" }
+          var hdr  := [ "X-Api-Key: %s" % API_KEY, "Content-Type: application/json" ]
+          var resp = await HTTPRequest.request_json("%s/api/v1/payments" % BASE_URL, hdr, HTTPClient.METHOD_POST, body)
+          assert resp.has("payment_request"), "Invoice failed %s" % resp
+          print("LNbits invoice created: %s" % resp.payment_request)
+          return resp
+
+      func _connect_ws():
+          var ws := WebSocketClient.new()
+          ws.connect("connection_closed", self, "_on_ws_closed")
+          ws.connect("data_received", self, "_on_ws_data")
+          var ok = ws.connect_to_url("%s/api/v1/ws" % BASE_URL, [ "token:%s" % API_KEY ])
+          assert ok == OK, "WS connect failed"
+      
+      func _on_ws_data():
+          var msg = ws.get_peer(1).get_packet().get_string_from_utf8()
+          var data = JSON.parse(msg).result
+          if data.settled == 1:
+              print("Invoice settled: %s" % data.payment_hash)
+              emit_signal("invoice_settled", data.checking_id)
+    ]]></initLNbitsClient>
+
+    <launcherMain language="GDScript"><![CDATA[
+      # modules/Launcher.gd
+      extends Control
+
+      onready var paywall   := LNbitsClient.new()
+      var selected_game_id  := ""
+
+      func _on_GameButton_pressed(game_id:String):
+          selected_game_id = game_id
+          var invoice = paywall.create_invoice(100, "%s:%s" % [game_id, OS.get_unique_id()])
+          $InvoiceQR.texture = QRCode.generate(invoice.payment_request)
+
+      func _ready():
+          paywall.connect("invoice_settled", self, "_unlock_game")
+
+      func _unlock_game(checking_id):
+          print("Unlocking %s for user" % selected_game_id)
+          var scene = load("res://modules/%s/Main.tscn" % selected_game_id).instance()
+          get_tree().change_scene_to(scene)
+    ]]></launcherMain>
+
+  </pseudocode>
+
+
+  <!-- ─────────────────────────────────────────────
+       STATE & LOGICAL DIAGRAMS
+       ───────────────────────────────────────────── -->
+  <diagrams>
+
+    <!-- Payment Gate State Machine -->
+    <mermaidPayment><![CDATA[
+      stateDiagram‑v2
+        [*] --> Idle
+        Idle --> InvoiceRequested : click "Play"
+        InvoiceRequested --> AwaitingPayment
+        AwaitingPayment --> Unlocked : LNbits.ws.settled
+        Unlocked --> Idle : Player exits
+    ]]></mermaidPayment>
+
+    <!-- ERM – logical data hierarchy -->
+    <mermaidERM><![CDATA[
+      erDiagram
+        PLAYER ||--o{ PAYMENT : "makes"
+        PLAYER ||--o{ OWNERSHIP : "has"
+        GAME_MODULE ||--o{ PAYMENT : "unlocks"
+        GAME_MODULE ||--o{ OWNERSHIP : "minted for"
+        ASSET_INSCRIPTION ||--|| OWNERSHIP : "proves"
+        PLAYER {
+          uuid    UUID PK
+          handle  STRING
+        }
+        GAME_MODULE {
+          id      STRING PK
+          title   STRING
+          sats    INT
+        }
+        PAYMENT {
+          id            STRING PK
+          checking_id   STRING
+          sats_paid     INT
+          settled_at    DATETIME
+        }
+        OWNERSHIP {
+          player_uuid   UUID FK
+          asset_txid    STRING
+          confirmed     BOOL
+        }
+        ASSET_INSCRIPTION {
+          txid   STRING PK
+          sha256 STRING
+          size   INT
+        }
+    ]]></mermaidERM>
+
+  </diagrams>
+
+
+  <!-- ─────────────────────────────────────────────
+       INTERFACE‑FIRST DEFINITIONS
+       ───────────────────────────────────────────── -->
+  <interfaceDefinitions>
+
+    <envVars>
+      LNBITS_URL        # e.g. https://127.0.0.1:8888
+      LNBITS_ADMIN_KEY  # invoice‑create permission
+      GODOT_HEADLESS    # path for CI export
+    </envVars>
+
+    <godotSignals>
+      LNbitsClient.invoice_settled(checking_id:String)
+      Launcher.GameButton_pressed(game_id:String)
+    </godotSignals>
+
+    <dockerComposeSnip><![CDATA[
+      version: "3"
+      services:
+        lnd:
+          image: lightninglabs/lnd:v0.18.1
+          volumes: [ "./lnd:/root/.lnd" ]
+        lnbits:
+          image: lnbits/lnbits:latest
+          env_file: lnbits.env
+          ports: [ "8888:5000" ]
+          depends_on: [ lnd ]
+    ]]></dockerComposeSnip>
+
+  </interfaceDefinitions>
+
+
+  <!-- ─────────────────────────────────────────────
+       LOGGING & DEBUGGING
+       ───────────────────────────────────────────── -->
+  <loggingPlan>
+    •  Every invoice generation → `print("[PAYMENT] Invoice %s for %s sat" % [checking_id, amount])`  
+    •  WS callback success      → `print("[PAYMENT] Settled %s" % payment_hash)`  
+    •  Scene switches           → `print("[ENGINE] Loading module: %s" % game_id)`  
+    •  Errors                   → `push_error("[ERROR] %s" % err)` + Godot’s built‑in crash reporter  
+  </loggingPlan>
+
+
+  <!-- ─────────────────────────────────────────────
+       INSTALLATION / CI STEPS
+       ───────────────────────────────────────────── -->
+  <installationSteps>
+    1.  `git clone https://github.com/<yourrepo>/multi-retro-engine`
+    2.  `cd infra && docker compose up -d`   # spins LNbits + LND
+    3.  Export admin key → `.env`
+    4.  `godot -e` → enable **insert‑coins** plug‑in
+    5.  Run launcher scene   `godot -s engine/Launcher.tscn`
+    6.  For release builds:
+          `godot-headless --export-release "Windows Desktop" build/MultiRetro.exe`
+          `godot-headless --export-release "Linux/X11"   build/MultiRetro.x86_64`
+  </installationSteps>
+
+
+  <!-- ─────────────────────────────────────────────
+       NEXT ACTIONS FOR CODER AGENT
+       ───────────────────────────────────────────── -->
+  <nextSteps>
+    1. Implement `LNbitsClient.gd` exactly as shown, including all asserts & logs.  
+    2. Build the `Launcher.tscn` UI (grid of game cards, invoice modal with QR).  
+    3. Port **Hello Mario Engine** sprites into `modules/mario/`.  
+    4. Wire **Castagne** as a sub‑project under `modules/tekken/` and expose its training dummy scene.  
+    5. Create a GitHub Actions workflow that:
+       • spins LNbits in a service container  
+       • runs Godot headless unit tests (`pytest-godot`)  
+       • exports artifacts for Win/Linux.  
+    6. Document how to inscribe `mario_player.png` via Ordinals and store the TxID in `ASSET_INSCRIPTION`.
+  </nextSteps>
+
+</architectPrompt>

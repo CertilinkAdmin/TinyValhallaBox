@@ -1,0 +1,17 @@
+# Task ID: 5
+# Title: Set up Docker Compose for local LNbits development environment
+# Status: pending
+# Dependencies: 1 (Not found)
+# Priority: high
+# Description: Create Docker Compose configuration for local development with LNbits, LND, and PostgreSQL. This provides the Lightning payment infrastructure needed for development and testing.
+# Details:
+Create docker-compose.yml with:
+- LNbits service with proper environment variables
+- LND Lightning node integration
+- PostgreSQL database for payment tracking
+- Proper networking between services
+- Volume mounts for data persistence
+- Health checks and monitoring
+
+# Test Strategy:
+Verify Docker Compose starts successfully, LNbits is accessible, and Lightning payments work in development environment
